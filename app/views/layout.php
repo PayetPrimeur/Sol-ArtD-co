@@ -63,6 +63,7 @@ $svcs    = services();
       </div>
       <a href="<?= e(url('realisations')) ?>"<?= nav_current($current, 'realisations') ?>>Nos réalisations</a>
       <a href="<?= e(url('contact')) ?>"<?= nav_current($current, 'contact') ?>>Contact</a>
+      <?php if (site('phone') !== ''): ?><a class="nav-tel" href="<?= e(phone_href(site('phone'))) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><?= e(site('phone')) ?></a><?php endif ?>
       <a class="btn btn-solid nav-cta" href="<?= e(url('contact')) ?>#formulaire">Demander un devis</a>
     </nav>
 
@@ -93,8 +94,11 @@ $svcs    = services();
         <?php if (site('phone') !== ''): ?><a href="<?= e(phone_href(site('phone'))) ?>"><?= e(site('phone')) ?></a><br><?php elseif (show_notes()): ?><span class="todo">Téléphone à compléter</span><br><?php endif ?>
         <?php if (site('email') !== ''): ?><a href="mailto:<?= e(site('email')) ?>"><?= e(site('email')) ?></a><?php elseif (show_notes()): ?><span class="todo">E-mail à compléter</span><?php endif ?>
       </address>
-      <?php if (site('hours') !== ''): ?><p class="muted"><?= e(site('hours')) ?></p><?php endif ?>
       <p><a class="lnk" href="<?= e(url('contact')) ?>#formulaire">Demander un devis</a></p>
+    </div>
+    <div>
+      <h2 class="foot-h">Horaires</h2>
+      <?= hours_table('hours hours-foot') ?>
     </div>
     <nav aria-label="Nos services">
       <h2 class="foot-h">Nos services</h2>

@@ -7,18 +7,42 @@ function site(string $key): string
 {
     $d = [
         'name'     => 'Sol & ArtDéco',
-        'tagline'  => 'Revêtements de sol, moquette de pierre et maçonnerie',
+        'tagline'  => 'Entrepreneur spécialisé dans les revêtements de sol',
         'street'   => '',
         'zip'      => '',
         'city'     => '',
         'country'  => 'France',
         'area'     => '',   // zone d'intervention, ex. « Bordeaux et toute la Gironde »
-        'phone'    => '',
+        'phone'    => '07 43 32 54 31',
         'email'    => '',
-        'hours'    => '',   // ex. « Du lundi au vendredi, 8 h – 18 h »
     ];
     $v = config('site.' . $key);
     return is_string($v) && $v !== '' ? $v : ($d[$key] ?? '');
+}
+
+/** Horaires d'ouverture : [jour, créneau ou '' si fermé, code schema.org, ouverture, fermeture]. */
+function opening_hours(): array
+{
+    return [
+        ['Lundi',    '8 h 30 – 18 h',    'Mo', '08:30', '18:00'],
+        ['Mardi',    '8 h 30 – 18 h',    'Tu', '08:30', '18:00'],
+        ['Mercredi', '8 h 30 – 18 h',    'We', '08:30', '18:00'],
+        ['Jeudi',    '8 h 30 – 18 h',    'Th', '08:30', '18:00'],
+        ['Vendredi', '8 h 30 – 17 h',    'Fr', '08:30', '17:00'],
+        ['Samedi',   '9 h – 12 h 30',    'Sa', '09:00', '12:30'],
+        ['Dimanche', '',                 'Su', '', ''],
+    ];
+}
+
+/** Tableau des horaires (le jour courant est mis en avant). */
+function hours_table(string $class = 'hours'): string
+{
+    $today = (int)date('N') - 1;
+    $h = '<table class="' . e($class) . '"><caption class="sr-only">Horaires d’ouverture</caption><tbody>';
+    foreach (opening_hours() as $i => [$day, $slot]) {
+        $h .= '<tr' . ($i === $today ? ' class="is-today"' : '') . '><th scope="row">' . e($day) . '</th><td>' . ($slot !== '' ? e($slot) : '<span class="closed">Fermé</span>') . '</td></tr>';
+    }
+    return $h . '</tbody></table>';
 }
 
 function site_address(): string

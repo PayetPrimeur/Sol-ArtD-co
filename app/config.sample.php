@@ -17,9 +17,8 @@ return [
         'zip'    => '',
         'city'   => '',
         'area'   => '',   // zone d'intervention, ex. « Bordeaux et toute la Gironde »
-        'phone'  => '',
+        'phone'  => '',   // vide = numéro par défaut (app/site.php)
         'email'  => '',
-        'hours'  => '',   // ex. « Du lundi au vendredi, 8 h – 18 h »
     ],
 
     // Clé Google Maps Embed API (facultative). Vide : la carte utilise le lien d'intégration public.

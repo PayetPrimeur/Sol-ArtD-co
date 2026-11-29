@@ -70,6 +70,7 @@ function business_jsonld(): string
         $d['address'] = ['@type' => 'PostalAddress', 'streetAddress' => site('street'), 'postalCode' => site('zip'),
                          'addressLocality' => site('city'), 'addressCountry' => 'FR'];
     }
+    $d['openingHoursSpecification'] = array_values(array_map(fn($o) => ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => 'https://schema.org/' . ['Mo'=>'Monday','Tu'=>'Tuesday','We'=>'Wednesday','Th'=>'Thursday','Fr'=>'Friday','Sa'=>'Saturday'][$o[2]], 'opens' => $o[3], 'closes' => $o[4]], array_filter(opening_hours(), fn($o) => $o[1] !== '')));
     if (site('area') !== '') $d['areaServed'] = site('area');
     $d['makesOffer'] = array_values(array_map(fn($s) => ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $s['name']]], services()));
     $same = array_values(social_links());

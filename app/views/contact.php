@@ -15,7 +15,7 @@
       <?php if (site('phone') !== ''): ?><a class="lnk big" href="<?= e(phone_href(site('phone'))) ?>"><?= e(site('phone')) ?></a><br><?php elseif (show_notes()): ?><span class="todo">Téléphone à compléter</span><br><?php endif ?>
       <?php if (site('email') !== ''): ?><a class="lnk" href="mailto:<?= e(site('email')) ?>"><?= e(site('email')) ?></a><?php elseif (show_notes()): ?><span class="todo">E-mail à compléter</span><?php endif ?>
     </p>
-    <?php if (site('hours') !== '' || show_notes()): ?><p class="muted"><?= site_or_todo('hours', 'Horaires à compléter') ?></p><?php endif ?>
+    <div class="hours-box"><h2>Horaires</h2><?= hours_table() ?></div>
     <?php if (site('area') !== '' || show_notes()): ?><p><strong>Zone d’intervention</strong><br><?= site_or_todo('area') ?></p><?php endif ?>
     <?php if ($tips = c_lines('contact.tips')): ?>
     <div class="tips">
