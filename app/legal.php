@@ -13,6 +13,6 @@ function legal(string $k): string
 function legal_or_todo(string $k): string
 {
     $v = legal($k);
-    if ($v === '' && is_production()) return '';
+    if ($v === '' && !show_notes()) return '';
     return $v !== '' ? e($v) : '<span class="todo">' . e('à compléter') . '</span>';
 }

@@ -94,7 +94,7 @@ function media_illustrations(): array
 
 function media_is_illustration(string $slot): bool
 {
-    return !isset(media_map()[$slot]) && in_array($slot, media_illustrations(), true);
+    return (is_production() || show_notes()) && !isset(media_map()[$slot]) && in_array($slot, media_illustrations(), true);
 }
 
 function media_map(bool $reload = false): array

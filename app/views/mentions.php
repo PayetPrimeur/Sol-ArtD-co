@@ -6,16 +6,23 @@
 ]); ?>
 <section class="shell legal">
   <h2>Éditeur du site</h2>
+  <?php $lines = array_filter([
+      'Siège social : '           => legal_or_todo('address'),
+      'SIREN : '                  => legal_or_todo('siren'),
+      'RCS / RM : '               => legal_or_todo('rcs'),
+      'TVA intracommunautaire : ' => legal_or_todo('vat'),
+      'Téléphone : '              => site('phone') !== '' ? e(site('phone')) : legal_or_todo('phone'),
+      'E-mail : '                 => $mail !== '' ? '<a href="mailto:' . e($mail) . '">' . e($mail) . '</a>' : legal_or_todo('email'),
+  ], fn($v) => $v !== ''); ?>
   <p>
-    <strong><?= legal_or_todo('company') ?></strong><?php if (legal('form') !== ''): ?>, <?= e(legal('form')) ?><?php endif ?><?php if (legal('capital') !== ''): ?> — capital de <?= e(legal('capital')) ?><?php endif ?><br>
-    Siège social : <?= legal_or_todo('address') ?><br>
-    SIREN : <?= legal_or_todo('siren') ?> — RCS / RM : <?= legal_or_todo('rcs') ?><br>
-    TVA intracommunautaire : <?= legal_or_todo('vat') ?><br>
-    Téléphone : <?= site('phone') !== '' ? e(site('phone')) : legal_or_todo('phone') ?> — E-mail : <?= $mail !== '' ? '<a href="mailto:' . e($mail) . '">' . e($mail) . '</a>' : legal_or_todo('email') ?>
+    <strong><?= e(legal('company')) ?></strong><?php if (legal('form') !== ''): ?>, <?= e(legal('form')) ?><?php endif ?><?php if (legal('capital') !== ''): ?> — capital de <?= e(legal('capital')) ?><?php endif ?>
+    <?php foreach ($lines as $k => $v): ?><br><?= e($k) ?><?= $v ?><?php endforeach ?>
   </p>
 
+  <?php if (($dir = legal_or_todo('director')) !== ''): ?>
   <h2>Directeur de la publication</h2>
-  <p><?= legal_or_todo('director') ?></p>
+  <p><?= $dir ?></p>
+  <?php endif ?>
 
   <?php if (legal('insurance') !== ''): ?>
   <h2>Assurance professionnelle</h2>

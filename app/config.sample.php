@@ -6,6 +6,10 @@ return [
     // Hors 'production', le site demande aux moteurs de recherche de ne pas l'indexer.
     'env' => 'dev',
 
+    // Notes de travail sur la version de test (textes à valider, « à compléter », bandeau Préproduction).
+    // false = site propre, pour une présentation au client.
+    'notes' => false,
+
     // Coordonnées de l'entreprise (affichées dans le pied de page, la page Contact et pour Google).
     // Laisser '' tant qu'elles ne sont pas confirmées : « à compléter » s'affiche sur la version de test.
     'site' => [

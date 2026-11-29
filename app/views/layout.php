@@ -83,15 +83,15 @@ $svcs    = services();
         <span class="brand-txt"><span class="brand-name">Sol <b>&amp;</b> ArtDéco</span></span>
       </a>
       <p class="foot-tag"><?= e(site('tagline')) ?></p>
-      <?php if (site('area') !== '' || !is_production()): ?><p class="foot-tag">Zone d’intervention : <?= site_or_todo('area') ?></p><?php endif ?>
+      <?php if (site('area') !== '' || show_notes()): ?><p class="foot-tag">Zone d’intervention : <?= site_or_todo('area') ?></p><?php endif ?>
       <?= social_render('social-foot') ?>
     </div>
     <div>
       <h2 class="foot-h">Nous contacter</h2>
       <address>
-        <?php if (site_address() !== ''): ?><?= e(site('street')) ?><br><?= e(trim(site('zip') . ' ' . site('city'))) ?><br><?php elseif (!is_production()): ?><span class="todo">Adresse à compléter</span><br><?php endif ?>
-        <?php if (site('phone') !== ''): ?><a href="<?= e(phone_href(site('phone'))) ?>"><?= e(site('phone')) ?></a><br><?php elseif (!is_production()): ?><span class="todo">Téléphone à compléter</span><br><?php endif ?>
-        <?php if (site('email') !== ''): ?><a href="mailto:<?= e(site('email')) ?>"><?= e(site('email')) ?></a><?php elseif (!is_production()): ?><span class="todo">E-mail à compléter</span><?php endif ?>
+        <?php if (site_address() !== ''): ?><?= e(site('street')) ?><br><?= e(trim(site('zip') . ' ' . site('city'))) ?><br><?php elseif (show_notes()): ?><span class="todo">Adresse à compléter</span><br><?php endif ?>
+        <?php if (site('phone') !== ''): ?><a href="<?= e(phone_href(site('phone'))) ?>"><?= e(site('phone')) ?></a><br><?php elseif (show_notes()): ?><span class="todo">Téléphone à compléter</span><br><?php endif ?>
+        <?php if (site('email') !== ''): ?><a href="mailto:<?= e(site('email')) ?>"><?= e(site('email')) ?></a><?php elseif (show_notes()): ?><span class="todo">E-mail à compléter</span><?php endif ?>
       </address>
       <?php if (site('hours') !== ''): ?><p class="muted"><?= e(site('hours')) ?></p><?php endif ?>
       <p><a class="lnk" href="<?= e(url('contact')) ?>#formulaire">Demander un devis</a></p>
@@ -128,7 +128,7 @@ $svcs    = services();
   <button type="button" class="lb-nav lb-next" data-lb-next aria-label="Photo suivante"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M1 8h25M20 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </div>
 
-<?php if (!is_production()): ?><p class="preprod" aria-hidden="true">Préproduction · non indexée</p>
+<?php if (show_notes()): ?><p class="preprod" aria-hidden="true">Préproduction · non indexée</p>
 <?php endif ?>
 <script nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/site.js')) ?>"></script>
 </body>

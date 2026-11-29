@@ -76,7 +76,7 @@ function c_inline(string $s): string
 
 function c_attrs(string $slot, array $attrs): string
 {
-    if (!is_production() && ($why = content_pending($slot)) !== null) {
+    if (show_notes() && ($why = content_pending($slot)) !== null) {
         $attrs['class'] = trim(($attrs['class'] ?? '') . ' is-pending');
         $attrs['data-check'] = t('À valider : ', 'To be validated: ') . $why;
     }

@@ -9,14 +9,14 @@
     <h2>Coordonnées</h2>
     <address>
       <strong><?= e(site('name')) ?></strong><br>
-      <?php if (site_address() !== ''): ?><?= e(site('street')) ?><br><?= e(trim(site('zip') . ' ' . site('city'))) ?><?php elseif (!is_production()): ?><span class="todo">Adresse à compléter</span><?php endif ?>
+      <?php if (site_address() !== ''): ?><?= e(site('street')) ?><br><?= e(trim(site('zip') . ' ' . site('city'))) ?><?php elseif (show_notes()): ?><span class="todo">Adresse à compléter</span><?php endif ?>
     </address>
     <p>
-      <?php if (site('phone') !== ''): ?><a class="lnk big" href="<?= e(phone_href(site('phone'))) ?>"><?= e(site('phone')) ?></a><br><?php elseif (!is_production()): ?><span class="todo">Téléphone à compléter</span><br><?php endif ?>
-      <?php if (site('email') !== ''): ?><a class="lnk" href="mailto:<?= e(site('email')) ?>"><?= e(site('email')) ?></a><?php elseif (!is_production()): ?><span class="todo">E-mail à compléter</span><?php endif ?>
+      <?php if (site('phone') !== ''): ?><a class="lnk big" href="<?= e(phone_href(site('phone'))) ?>"><?= e(site('phone')) ?></a><br><?php elseif (show_notes()): ?><span class="todo">Téléphone à compléter</span><br><?php endif ?>
+      <?php if (site('email') !== ''): ?><a class="lnk" href="mailto:<?= e(site('email')) ?>"><?= e(site('email')) ?></a><?php elseif (show_notes()): ?><span class="todo">E-mail à compléter</span><?php endif ?>
     </p>
-    <?php if (site('hours') !== '' || !is_production()): ?><p class="muted"><?= site_or_todo('hours', 'Horaires à compléter') ?></p><?php endif ?>
-    <?php if (site('area') !== '' || !is_production()): ?><p><strong>Zone d’intervention</strong><br><?= site_or_todo('area') ?></p><?php endif ?>
+    <?php if (site('hours') !== '' || show_notes()): ?><p class="muted"><?= site_or_todo('hours', 'Horaires à compléter') ?></p><?php endif ?>
+    <?php if (site('area') !== '' || show_notes()): ?><p><strong>Zone d’intervention</strong><br><?= site_or_todo('area') ?></p><?php endif ?>
     <?php if ($tips = c_lines('contact.tips')): ?>
     <div class="tips">
       <h2>Pour un devis rapide</h2>

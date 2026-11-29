@@ -8,7 +8,7 @@
   <p>Cette page explique simplement quelles données personnelles nous collectons, pourquoi, combien de temps nous les gardons et comment exercer vos droits, conformément au Règlement général sur la protection des données (RGPD).</p>
 
   <h2>Responsable du traitement</h2>
-  <p><strong><?= legal_or_todo('company') ?></strong>, <?= legal_or_todo('address') ?> — <?= $mailto ?></p>
+  <p><strong><?= e(legal('company')) ?></strong><?= legal_or_todo('address') !== '' ? ', ' . legal_or_todo('address') : '' ?><?= $mailto !== '' ? ' — ' . $mailto : '' ?></p>
 
   <h2>Données collectées et finalités</h2>
   <ul>
@@ -28,7 +28,7 @@
   <p>Ce site n’utilise aucun cookie publicitaire ni outil de mesure d’audience. Seul l’affichage volontaire de la carte Google Maps entraîne le dépôt de cookies par Google.</p>
 
   <h2>Vos droits</h2>
-  <p>Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité de vos données. Pour les exercer, écrivez-nous à <?= $mailto ?> : nous répondons dans un délai d’un mois. Vous pouvez aussi introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" rel="noopener" target="_blank">www.cnil.fr</a>).</p>
+  <p>Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité de vos données. Pour les exercer, <?= $mailto !== '' ? 'écrivez-nous à ' . $mailto : 'contactez-nous via la <a href="' . e(url('contact')) . '">page Contact</a>' ?> : nous répondons dans un délai d’un mois. Vous pouvez aussi introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" rel="noopener" target="_blank">www.cnil.fr</a>).</p>
 
   <h2>Sécurité</h2>
   <p>Le site est servi en HTTPS, l’administration est protégée par mot de passe et les formulaires sont protégés contre les abus.</p>

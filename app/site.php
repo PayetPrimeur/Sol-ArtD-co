@@ -32,7 +32,7 @@ function site_or_todo(string $key, string $label = 'à compléter'): string
 {
     $v = site($key);
     if ($v !== '') return e($v);
-    return is_production() ? '' : '<span class="todo">' . e($label) . '</span>';
+    return !show_notes() ? '' : '<span class="todo">' . e($label) . '</span>';
 }
 
 function maps_query(): string

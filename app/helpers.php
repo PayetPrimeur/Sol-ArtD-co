@@ -23,6 +23,16 @@ function english_enabled(): bool
     return (bool)config('english', false);
 }
 
+/**
+ * Notes de travail (pointillés « à valider », « à compléter », bandeau Préproduction, mentions
+ * « Visuel d'illustration »). Masquées par défaut ; mettre 'notes' => true dans app/config.php
+ * pour les afficher sur la version de test. Jamais affichées en production.
+ */
+function show_notes(): bool
+{
+    return !is_production() && (bool)config('notes', false);
+}
+
 function asset(string $path): string
 {
     $f = WWW_DIR . '/' . $path;
