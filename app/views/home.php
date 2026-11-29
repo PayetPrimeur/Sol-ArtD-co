@@ -23,9 +23,6 @@ $m2 = media_url('home-mosaique-2', true);
       <span class="hv-tag"><b>18</b>teintes de moquette de pierre</span>
     </div>
   </div>
-  <ul class="shell hero-svc" aria-label="Nos services">
-    <?php foreach ($svcs as $k => $s): ?><li><a href="<?= e(url($k)) ?>"><?= service_icon($s['icon']) ?><span><?= e($s['name']) ?></span></a></li><?php endforeach ?>
-  </ul>
   <div class="ribbon" aria-label="Nuancier de moquette de pierre">
     <div class="ribbon-track">
       <?php for ($pass = 0; $pass < 2; $pass++): foreach ($tts as $slug => [$name]): ?>

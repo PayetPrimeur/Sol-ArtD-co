@@ -51,14 +51,8 @@ $svcs    = services();
         </button>
         <div class="dd-menu" id="dd-services">
           <ul class="dd-list">
-            <?php foreach ($svcs as $k => $s): ?>
-            <li><a class="dd-item" href="<?= e(url($k)) ?>"<?= nav_current($current, $k) ?>>
-              <span class="dd-ico"><?= service_icon($s['icon']) ?></span>
-              <span class="dd-txt"><b><?= e($s['name']) ?></b><small><?= e($s['menu']) ?></small></span>
-            </a></li>
-            <?php endforeach ?>
+            <?php foreach ($svcs as $k => $s): ?><li><a class="dd-item" href="<?= e(url($k)) ?>"<?= nav_current($current, $k) ?>><?= e($s['name']) ?></a></li><?php endforeach ?>
           </ul>
-          <a class="dd-all" href="<?= e(url('moquette')) ?>#showroom"><span>Composer ma moquette de pierre dans le showroom</span><span aria-hidden="true">→</span></a>
         </div>
       </div>
       <a href="<?= e(url('realisations')) ?>"<?= nav_current($current, 'realisations') ?>>Nos réalisations</a>

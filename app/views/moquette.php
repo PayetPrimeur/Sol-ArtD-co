@@ -5,7 +5,7 @@ $tts = teintes();
 $fams = teinte_families();
 $init = isset($tts[$_GET['teinte'] ?? '']) ? (string)$_GET['teinte'] : 'azur';
 $srData = [];
-foreach ($tts as $slug => [$name, $fam, $avg]) $srData[$slug] = ['n' => $name, 'f' => $fams[$fam], 'c' => $avg, 'u' => teinte_url($slug), 't' => teinte_url($slug, true), 'p' => asset('assets/teintes/' . $slug . '-tile.webp')];
+foreach ($tts as $slug => [$name, $fam, $avg]) $srData[$slug] = ['n' => $name, 'f' => $fams[$fam], 'c' => $avg, 'u' => teinte_url($slug), 't' => teinte_url($slug, true)];
 $motifs = [
     'aucun'   => ['Aucun', '<rect x="3" y="5" width="18" height="14"/>'],
     'vague'   => ['Vague', '<rect x="3" y="5" width="18" height="14"/><path d="M6 17c3-1 4-9 7-9s3 5 5 5" stroke-width="2.4"/>'],
@@ -47,24 +47,24 @@ partial('page_head', [
       <?= cp('moquette.showroom_text', ['class' => 'prose reveal']) ?>
     </div>
 
-    <div class="sr-app" data-sr data-init="<?= e($init) ?>">
+    <div class="sr-app" data-sr data-init="<?= e($init) ?>" data-photos="<?= e(json_encode(['allee' => asset('assets/photos/moquette-allee-garage.webp'), 'entree' => asset('assets/photos/moquette-entree-avant.webp'), 'piscine' => asset('assets/photos/moquette-piscine.webp')], JSON_UNESCAPED_SLASHES)) ?>">
       <script type="application/json" data-sr-data><?= json_encode($srData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 
       <div class="sr-stage">
-        <div class="sr-scenes" role="tablist" aria-label="Scène">
-          <button type="button" role="tab" data-scene="terrasse" aria-selected="true">Terrasse</button>
-          <button type="button" role="tab" data-scene="allee" aria-selected="false">Allée</button>
+        <div class="sr-scenes" role="tablist" aria-label="Choisir une scène">
+          <button type="button" role="tab" data-scene="allee" aria-selected="true">Allée de garage</button>
+          <button type="button" role="tab" data-scene="entree" aria-selected="false">Entrée</button>
+          <button type="button" role="tab" data-scene="piscine" aria-selected="false">Plage de piscine</button>
           <button type="button" role="tab" data-scene="escalier" aria-selected="false">Escalier</button>
           <button type="button" role="tab" data-scene="plan" aria-selected="false">Vue de dessus</button>
         </div>
-        <div class="sr-view" data-sr-view data-scene-on="terrasse">
-          <div class="sr-sky" aria-hidden="true"></div>
-          <div class="sr-wall" aria-hidden="true"><i class="sr-win"></i><i class="sr-win"></i><i class="sr-door"></i></div>
-          <div class="sr-ground" aria-hidden="true"><div class="sr-floor" data-sr-floor></div></div>
-          <div class="sr-flat" data-sr-flat aria-hidden="true"></div>
+        <div class="sr-view" data-sr-view>
+          <img class="sr-photo" data-sr-photo alt="" decoding="async">
+          <canvas class="sr-canvas" data-sr-canvas aria-hidden="true"></canvas>
+          <span class="sr-busy" data-sr-busy hidden>Pose de la moquette…</span>
           <p class="sr-cap" aria-live="polite" data-sr-cap></p>
         </div>
-        <p class="sr-note">Rendu indicatif : les teintes sont photographiées à partir de nos échantillons réels, mais l’affichage dépend de votre écran. Nous vous présentons les échantillons lors de la visite.</p>
+        <p class="sr-note">Rendu indicatif : le sol est recomposé grain par grain à partir des couleurs de nos échantillons réels ; l’affichage dépend de votre écran. Nous vous présentons les échantillons lors de la visite.</p>
       </div>
 
       <div class="sr-panel">
