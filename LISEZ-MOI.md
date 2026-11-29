@@ -45,10 +45,11 @@ Le menu « Nos services » est un menu déroulant généré à partir de `servic
 5. `app/seo.php` → titre et description Google.
 
 ## Showroom moquette de pierre
-- Nuancier : 18 teintes, photos du client recadrées dans `www/assets/teintes/` (`nom.webp` = grand format, `nom-t.webp` = vignette, `nom-tile.webp` = texture raccordable utilisée par le simulateur).
-- Liste, noms et familles : `teintes()` dans `app/services.php`. Pour ajouter une teinte : photo sur le même fond, recadrage carré de la coupelle, les trois fichiers ci-dessus, une ligne dans `teintes()`.
-- Le visiteur choisit le fond, la bordure et un motif (vague, bandes, éventail Art déco, losanges) et visualise le rendu en terrasse, allée, escalier ou vue de dessus. Le bouton « Demander un devis avec cette composition » pré-remplit le formulaire de contact.
-- Code : bloc « Showroom » de `www/js/site.js`, vue `app/views/moquette.php`.
+- Nuancier : 18 teintes, photos du client recadrées dans `www/assets/teintes/` (`nom.webp` = grand format, `nom-t.webp` = vignette). Liste, noms et familles : `teintes()` dans `app/services.php`.
+- Le sol est **généré grain par grain** dans le navigateur : chaque grain prend une couleur tirée de la photo de l'échantillon, sa taille suit la perspective de la scène, et la zone (fond, bordure, motif) est calculée dans le plan réel du sol, en mètres. Aucune texture répétée.
+- Scènes : allée de garage, entrée, plage de piscine (photos de `www/assets/photos/`, la zone de sol est repérée par ses coordonnées en pixels), escalier et vue de dessus (dessinés). Pour changer une photo de scène, il faut aussi reprendre ses coordonnées dans l'objet `scenes` de `www/js/site.js`.
+- Motifs : vague, bandes, éventail Art déco, losanges (fonction `motif()` du même fichier).
+- Le bouton « Demander un devis avec cette composition » pré-remplit le formulaire de contact.
 
 ## Réalisations
 Chantiers définis dans `realisations()` (`app/services.php`), étape par étape. Chaque photo a son emplacement dans l'administration (Photos → « Réalisation : … ») et peut y être remplacée.
