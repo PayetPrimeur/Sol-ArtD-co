@@ -5,30 +5,27 @@ $m1 = media_url('home-mosaique-1');
 $m2 = media_url('home-mosaique-2', true);
 ?>
 <section class="hero">
-  <div class="hero-deco" aria-hidden="true"></div>
+  <div class="hero-tex" aria-hidden="true"></div>
   <div class="shell hero-in">
     <div class="hero-copy">
-      <?= cx('p', 'home.hero_eyebrow', ['class' => 'eyebrow reveal']) ?>
+      <?= cx('p', 'home.hero_eyebrow', ['class' => 'eyebrow eyebrow-light reveal']) ?>
       <?= cx('h1', 'home.hero_title', ['class' => 'hero-title reveal']) ?>
       <?= cx('p', 'home.hero_text', ['class' => 'hero-lead reveal']) ?>
       <div class="ctas reveal">
         <a class="btn btn-solid" href="<?= e(url('contact')) ?>#formulaire">Demander un devis</a>
-        <a class="btn" href="<?= e(url('moquette')) ?>#showroom">Ouvrir le showroom</a>
+        <a class="btn btn-ghost" href="<?= e(url('moquette')) ?>#showroom">Ouvrir le showroom</a>
       </div>
-      <ul class="hero-svc reveal" aria-label="Nos services">
-        <?php foreach ($svcs as $k => $s): ?><li><a href="<?= e(url($k)) ?>"><?= service_icon($s['icon']) ?><?= e($s['name']) ?></a></li><?php endforeach ?>
-      </ul>
     </div>
-    <div class="mosaic" aria-hidden="true">
-      <?php if ($m1): ?><span class="mo mo-a"><img src="<?= e($m1) ?>" alt="" fetchpriority="high" decoding="async"></span><?php endif ?>
-      <?php if ($m2): ?><span class="mo mo-b"><img src="<?= e($m2) ?>" alt="" decoding="async"></span><?php endif ?>
-      <span class="mo mo-c" style="background-image:url(<?= e(teinte_url('azur', true)) ?>)"></span>
-      <span class="mo mo-d" style="background-image:url(<?= e(teinte_url('rouge-cardinal', true)) ?>)"></span>
-      <span class="mo mo-e" style="background-image:url(<?= e(teinte_url('noir', true)) ?>)"></span>
-      <span class="mo-fan"></span>
-      <span class="mo-tag"><b>18</b> teintes<br>de moquette de pierre</span>
+    <div class="hero-vis" aria-hidden="true">
+      <?php if ($m1): ?><span class="hv-photo"><img src="<?= e($m1) ?>" alt="" fetchpriority="high" decoding="async"></span><?php endif ?>
+      <?php if ($m2): ?><span class="hv-photo2"><img src="<?= e($m2) ?>" alt="" decoding="async"></span><?php endif ?>
+      <span class="hv-diamond"><?= (string)file_get_contents(WWW_DIR . '/assets/img/logo-diamant-texture.svg') ?></span>
+      <span class="hv-tag"><b>18</b>teintes de moquette de pierre</span>
     </div>
   </div>
+  <ul class="shell hero-svc" aria-label="Nos services">
+    <?php foreach ($svcs as $k => $s): ?><li><a href="<?= e(url($k)) ?>"><?= service_icon($s['icon']) ?><span><?= e($s['name']) ?></span></a></li><?php endforeach ?>
+  </ul>
   <div class="ribbon" aria-label="Nuancier de moquette de pierre">
     <div class="ribbon-track">
       <?php for ($pass = 0; $pass < 2; $pass++): foreach ($tts as $slug => [$name]): ?>
@@ -71,7 +68,6 @@ $m2 = media_url('home-mosaique-2', true);
 </section>
 
 <section class="teaser" aria-labelledby="teaser-t">
-  <span class="ghost" aria-hidden="true">Showroom</span>
   <div class="shell teaser-in">
     <div class="teaser-copy">
       <p class="eyebrow eyebrow-light reveal"><span>Showroom en ligne</span></p>
@@ -122,18 +118,17 @@ $m2 = media_url('home-mosaique-2', true);
   </div>
 </section>
 
-<?php if ($steps = c_pairs('home.method_steps')): ?>
-<section class="split method">
-  <div class="shell split-in">
-    <div class="split-media reveal">
-      <?php partial('photo', ['slot' => 'home-methode', 'alt' => 'Pose de carrelage sur un sol ragréé', 'ratio' => '4/5']); ?>
+<?php if ($steps = c_pairs('home.method_steps')): $mimg = media_url('home-methode', true); ?>
+<section class="method">
+  <div class="method-tex" aria-hidden="true"></div>
+  <div class="shell">
+    <div class="method-head">
+      <?php partial('sec_head', ['eyebrow' => 'Notre méthode', 'slot' => 'home.method_title', 'light' => true]); ?>
+      <?php if ($mimg): ?><div class="method-ph reveal"><img src="<?= e($mimg) ?>" alt="Pose de carrelage sur un sol ragréé" loading="lazy" decoding="async"></div><?php endif ?>
     </div>
-    <div class="split-copy">
-      <?php partial('sec_head', ['eyebrow' => 'Notre méthode', 'slot' => 'home.method_title']); ?>
-      <ol <?= c_wrap_attrs('home.method_steps', 'steps reveal') ?>>
-        <?php foreach ($steps as [$t, $x]): ?><li><b><?= c_inline($t) ?></b><span><?= c_inline($x) ?></span></li><?php endforeach ?>
-      </ol>
-    </div>
+    <ol <?= c_wrap_attrs('home.method_steps', 'proc proc-dark reveal') ?>>
+      <?php foreach ($steps as $n => [$t, $x]): ?><li><span class="proc-n"><?= sprintf('%02d', $n + 1) ?></span><b><?= c_inline($t) ?></b><span><?= c_inline($x) ?></span></li><?php endforeach ?>
+    </ol>
   </div>
 </section>
 <?php endif ?>

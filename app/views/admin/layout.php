@@ -11,7 +11,7 @@
 <body class="adm">
 <header class="adm-top">
   <div class="shell">
-    <strong class="adm-brand"><img src="/assets/img/logo-mark.svg" alt="" width="36" height="36"><?= e(site('name')) ?> · Administration</strong>
+    <strong class="adm-brand"><img src="/assets/img/logo-diamant.svg" alt="" width="30" height="38"><?= e(site('name')) ?> · Administration</strong>
     <?php if ($logged): ?>
     <nav aria-label="Administration">
       <a href="/admin/">Tableau de bord</a>

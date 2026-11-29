@@ -26,10 +26,9 @@ $svcs    = services();
 <?php if (!empty($page['description'])): ?><meta property="og:description" content="<?= e($page['description']) ?>">
 <?php endif ?>
 <meta property="og:url" content="<?= e($canon) ?>">
-<meta name="theme-color" content="#F4EFE7">
+<meta name="theme-color" content="#1F2024">
 <link rel="icon" type="image/svg+xml" href="<?= e(asset('assets/img/favicon.svg')) ?>">
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
 <?php if (!empty($page['jsonld'])): ?><?= $page['jsonld'] ?>
 <?php endif ?>
@@ -40,8 +39,8 @@ $svcs    = services();
 <header class="nav">
   <div class="shell nav-in">
     <a class="brand" href="<?= e(url('home')) ?>" aria-label="<?= e(site('name')) ?> – accueil">
-      <img class="brand-mark" src="<?= e(asset('assets/img/logo-mark.svg')) ?>" alt="" width="44" height="44">
-      <span class="brand-name">Sol <em>&amp;</em> ArtDéco</span>
+      <img class="brand-mark" src="<?= e(asset('assets/img/logo-diamant.svg')) ?>" alt="" width="36" height="46">
+      <span class="brand-txt"><span class="brand-name">Sol <b>&amp;</b> ArtDéco</span><small>Sols · Moquette de pierre · Maçonnerie</small></span>
     </a>
 
     <nav class="nav-links" id="menu" aria-label="Navigation principale">
@@ -76,12 +75,12 @@ $svcs    = services();
 </main>
 
 <footer class="foot">
-  <span class="ghost" aria-hidden="true">ArtDéco</span>
+  <div class="foot-strip" aria-hidden="true"></div>
   <div class="shell foot-grid">
     <div class="foot-id">
       <a class="brand brand-light" href="<?= e(url('home')) ?>">
-        <img class="brand-mark" src="<?= e(asset('assets/img/logo-mark-light.svg')) ?>" alt="" width="44" height="44" loading="lazy">
-        <span class="brand-name">Sol <em>&amp;</em> ArtDéco</span>
+        <img class="brand-mark" src="<?= e(asset('assets/img/logo-diamant.svg')) ?>" alt="" width="36" height="46" loading="lazy">
+        <span class="brand-txt"><span class="brand-name">Sol <b>&amp;</b> ArtDéco</span></span>
       </a>
       <p class="foot-tag"><?= e(site('tagline')) ?></p>
       <?php if (site('area') !== '' || !is_production()): ?><p class="foot-tag">Zone d’intervention : <?= site_or_todo('area') ?></p><?php endif ?>

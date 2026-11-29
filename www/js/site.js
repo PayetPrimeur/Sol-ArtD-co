@@ -216,7 +216,7 @@ if(lb){
 }
 
 /* ---------- Apparition au défilement ---------- */
-var items=$$(".reveal,.mosaic");
+var items=$$(".reveal,.hero-vis");
 if(items.length){
   if(calm||!("IntersectionObserver" in window)){items.forEach(function(el){el.classList.add("in")})}
   else{

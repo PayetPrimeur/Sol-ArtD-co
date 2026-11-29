@@ -3,7 +3,7 @@
 Document interne (non publié).
 
 ## Identité et coordonnées
-- Logo (s'il existe) et couleurs de l'entreprise — le site utilise pour l'instant un logo provisoire (éventail Art déco)
+- Logo reçu (diamant en moquette de pierre, 141 px) : redessiné en vectoriel pour le site. Fichier source haute définition à demander pour l'impression
 - Adresse, téléphone, e-mail de contact, horaires
 - **Zone d'intervention** (villes / département)
 - Réseaux sociaux (Facebook, Instagram…)

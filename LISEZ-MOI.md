@@ -61,6 +61,12 @@ Trois images fournies par le client (allée de garage, plage de piscine, avant/a
 - Coordonnées (adresse, téléphone, e-mail, zone d'intervention, horaires) : bloc `site` de `app/config.php` (vides = « à compléter » sur la version de test, masqués en production).
 - Titres Google : `app/seo.php` — Couleurs et typographies : début de `www/css/style.css` (bloc `:root`).
 
+## Identité visuelle
+- Inspirée du logo du client (diamant noir et gris sur fond de moquette de pierre orange) : anthracite, gris pierre, orange terre cuite, coins coupés en facettes, losanges.
+- Logo redessiné en SVG : `www/assets/img/logo-diamant.svg` (plat, en-tête et pied de page), `logo-diamant-texture.svg` (rempli avec les vraies textures, bannière d'accueil), `favicon.svg`. Logo d'origine : `logo-client.png`.
+- Textures de fond tirées des échantillons : `tex-noir.webp`, `tex-orange.webp`, `tex-gris.webp`.
+- Police unique : Archivo (variable, largeur et graisse), hébergée dans `www/assets/fonts` (licence OFL).
+
 ## Contenus « à valider »
 Les textes proposés (caractéristiques techniques de la moquette de pierre, déroulés de chantier…) sont entourés de pointillés rouges sur la version de test et **masqués en production** tant qu'ils ne sont pas cochés « Contenu vérifié » dans l'administration (Textes → À valider). Liste des informations à demander : `A-FOURNIR-PAR-LE-CLIENT.md`.
 
