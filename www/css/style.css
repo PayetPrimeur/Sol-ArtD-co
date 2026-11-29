@@ -137,7 +137,7 @@ address{font-style:normal}
 
 /* ===== Hero accueil ===== */
 .hero{position:relative;overflow:hidden;isolation:isolate;background:var(--fonce);color:#fff}
-.hero-tex,.phead-tex,.method-tex{position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(22,23,26,.97) 0,rgba(22,23,26,.9) 45%,rgba(22,23,26,.72)),var(--tex-noir) center/260px}
+.hero-tex,.method-tex{position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(22,23,26,.97) 0,rgba(22,23,26,.9) 45%,rgba(22,23,26,.72)),var(--tex-noir) center/260px}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:center;padding-block:clamp(40px,6vh,72px) clamp(32px,5vh,56px)}
 .hero-copy{display:grid;gap:20px;justify-items:start}
 .hero-title{color:#fff;font-size:clamp(2rem,4.4vw,3.6rem);line-height:.98;letter-spacing:-.025em;max-width:14ch}
@@ -310,6 +310,7 @@ address{font-style:normal}
 
 /* ===== En-têtes de page ===== */
 .phead{position:relative;overflow:hidden;isolation:isolate;background:var(--fonce);color:#fff}
+.phead-tex{display:none}
 .phead-in{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(40px,7vh,72px)}
 .phead-photo .phead-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:clamp(28px,5vh,48px)}
 .phead-copy{display:grid;gap:16px;justify-items:start}
@@ -317,7 +318,6 @@ address{font-style:normal}
 .phead-lead{font-size:1rem;line-height:1.65;color:rgba(255,255,255,.78);max-width:48ch}
 .phead-media{position:relative;align-self:stretch;min-height:clamp(240px,38vh,400px);overflow:hidden;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%,0 14%)}
 .phead-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.phead-media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--tex-orange) center/90px}
 
 /* ===== Bandeau devis ===== */
 .band{position:relative;overflow:hidden;isolation:isolate;background:var(--tex-orange) center/110px;color:#fff}
