@@ -1,0 +1,38 @@
+CREATE TABLE admin (
+  id INTEGER PRIMARY KEY,
+  email TEXT NOT NULL,
+  password_hash TEXT NOT NULL,
+  session_gen INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE password_resets (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  token_hash TEXT NOT NULL UNIQUE,
+  expires_at TEXT NOT NULL,
+  used INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE throttle (
+  k TEXT PRIMARY KEY,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  level INTEGER NOT NULL DEFAULT 0,
+  locked_until INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE contacts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT NOT NULL DEFAULT '',
+  topic TEXT NOT NULL DEFAULT '',
+  message TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'new',
+  email_sent INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  ip_hash TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE site_texts (
+  slot TEXT NOT NULL PRIMARY KEY,
+  fr TEXT NOT NULL,
+  en TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL
+);
