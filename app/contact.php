@@ -22,7 +22,7 @@ function contact_prefill(): array
     if (array_key_exists($topic, contact_topics())) $f['topic'] = $topic;
     $cfg = trim(preg_replace('/[\x00-\x1f<>]/u', ' ', (string)($_GET['config'] ?? '')) ?? '');
     if ($cfg !== '' && mb_strlen($cfg) <= 300) {
-        $f['message'] = "Bonjour,\n\nJe souhaite un devis pour une moquette de pierre avec cette composition :\n" . $cfg
+        $f['message'] = "Bonjour,\n\nJe souhaite un devis pour un revêtement de sol avec cette composition :\n" . $cfg
                       . "\n\nType de surface (allée, terrasse, escalier…) :\nSurface approximative (m²) :\n";
     }
     return $f;

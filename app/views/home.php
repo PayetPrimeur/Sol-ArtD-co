@@ -20,10 +20,10 @@ $m2 = media_url('home-mosaique-2', true);
       <?php if ($m1): ?><span class="hv-photo"><img src="<?= e($m1) ?>" alt="" fetchpriority="high" decoding="async"></span><?php endif ?>
       <?php if ($m2): ?><span class="hv-photo2"><img src="<?= e($m2) ?>" alt="" decoding="async"></span><?php endif ?>
       <span class="hv-diamond"><?= (string)file_get_contents(WWW_DIR . '/assets/img/logo-diamant-texture.svg') ?></span>
-      <span class="hv-tag"><b>18</b>teintes de moquette de pierre</span>
+      <span class="hv-tag"><b>18</b>teintes de revêtement de sol</span>
     </div>
   </div>
-  <div class="ribbon" aria-label="Nuancier de moquette de pierre">
+  <div class="ribbon" aria-label="Nuancier de revêtement de sol">
     <div class="ribbon-track">
       <?php for ($pass = 0; $pass < 2; $pass++): foreach ($tts as $slug => [$name]): ?>
       <a class="rb" href="<?= e(url('moquette')) ?>?teinte=<?= e($slug) ?>#showroom"<?= $pass ? ' aria-hidden="true" tabindex="-1"' : '' ?>><span class="rb-dot" style="background-image:url(<?= e(teinte_url($slug, true)) ?>)"></span><?= e($name) ?></a>
@@ -72,7 +72,7 @@ $m2 = media_url('home-mosaique-2', true);
       <?= cx('p', 'home.showroom_text', ['class' => 'reveal']) ?>
       <div class="ctas reveal">
         <a class="btn btn-light" href="<?= e(url('moquette')) ?>#showroom">Composer mon sol</a>
-        <a class="btn btn-ghost" href="<?= e(url('moquette')) ?>">La moquette de pierre</a>
+        <a class="btn btn-ghost" href="<?= e(url('moquette')) ?>">La revêtement de sol</a>
       </div>
     </div>
     <div class="mini reveal" data-mini>

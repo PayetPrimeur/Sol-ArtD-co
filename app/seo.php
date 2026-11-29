@@ -6,12 +6,12 @@ function seo_pages(): array
 {
     return [
         'home' => [
-            'Sol & ArtDéco – Moquette de pierre, carrelage, dalle béton et maçonnerie',
-            'Sol & ArtDéco aménage vos sols intérieurs et extérieurs : moquette de pierre, carrelage, ragréage, dalle béton, murs et clôtures. Showroom de teintes en ligne et devis sur demande.',
+            'Sol & ArtDéco – Revêtement de sol, carrelage, dalle béton et maçonnerie',
+            'Sol & ArtDéco aménage vos sols intérieurs et extérieurs : revêtement de sol, carrelage, ragréage, dalle béton, murs et clôtures. Showroom de teintes en ligne et devis sur demande.',
         ],
         'moquette' => [
-            'Moquette de pierre – Allées, terrasses, escaliers | Sol & ArtDéco',
-            'Moquette de pierre pour allées, terrasses, escaliers et plages de piscine. Composez votre sol dans notre showroom en ligne parmi 18 teintes, avec bordures et incrustations.',
+            'Revêtement de sol – Allées, terrasses, escaliers | Sol & ArtDéco',
+            'Revêtement de sol pour allées, terrasses, escaliers et plages de piscine. Composez votre sol dans notre showroom en ligne parmi 18 teintes, avec bordures et incrustations.',
         ],
         'carrelage' => [
             'Pose de carrelage intérieur et extérieur | Sol & ArtDéco',
@@ -31,7 +31,7 @@ function seo_pages(): array
         ],
         'realisations' => [
             'Nos réalisations – Chantiers en images | Sol & ArtDéco',
-            'Découvrez nos chantiers étape par étape : rénovation de sols, carrelage, dalle béton, murs de clôture et moquette de pierre.',
+            'Découvrez nos chantiers étape par étape : rénovation de sols, carrelage, dalle béton, murs de clôture et revêtement de sol.',
         ],
         'contact' => [
             'Contact et demande de devis | Sol & ArtDéco',

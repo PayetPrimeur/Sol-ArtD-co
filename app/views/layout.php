@@ -40,7 +40,7 @@ $svcs    = services();
   <div class="shell nav-in">
     <a class="brand" href="<?= e(url('home')) ?>" aria-label="<?= e(site('name')) ?> – accueil">
       <img class="brand-mark" src="<?= e(asset('assets/img/logo-diamant.svg')) ?>" alt="" width="36" height="46">
-      <span class="brand-txt"><span class="brand-name">Sol <b>&amp;</b> ArtDéco</span><small>Sols · Moquette de pierre · Maçonnerie</small></span>
+      <span class="brand-txt"><span class="brand-name">Sol <b>&amp;</b> ArtDéco</span><small>Revêtements de sol · Carrelage · Maçonnerie</small></span>
     </a>
 
     <nav class="nav-links" id="menu" aria-label="Navigation principale">

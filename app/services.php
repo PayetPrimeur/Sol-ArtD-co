@@ -10,7 +10,7 @@ function services(): array
 {
     return [
         'moquette' => [
-            'name'   => 'Moquette de pierre',
+            'name'   => 'Revêtement de sol',
             'menu'   => 'Allées, terrasses, escaliers, plages de piscine',
             'kicker' => 'Notre spécialité',
             'icon'   => 'pierre',
@@ -77,7 +77,7 @@ function teinte_families(): array
 }
 
 /**
- * Nuancier de moquette de pierre (photos fournies par le client, fichiers dans www/assets/teintes/).
+ * Nuancier de revêtement de sol (photos fournies par le client, fichiers dans www/assets/teintes/).
  * 'avg' = couleur moyenne de l'échantillon, utilisée pour les petites pastilles et le chargement.
  */
 function teintes(): array
@@ -142,20 +142,20 @@ function realisations(): array
                 ['real-exterieur-5', 'Mur fini', 'Mur enduit, couronné de panneaux de clôture occultants.'],
             ],
         ],
-        'escalier-moquette' => [
-            'title'    => 'Escalier extérieur en moquette de pierre',
+        'escalier-exterieur' => [
+            'title'    => 'Escalier extérieur en revêtement de sol',
             'services' => ['moquette'],
             'place'    => '',
-            'text'     => 'Habillage complet d’un escalier extérieur en moquette de pierre, nez de marche aluminium sur chaque marche.',
+            'text'     => 'Habillage complet d’un escalier extérieur en revêtement de sol, nez de marche aluminium sur chaque marche.',
             'steps'    => [
                 ['real-escalier', 'Résultat', 'Un escalier antidérapant aux teintes chaudes, en continuité avec la façade.'],
             ],
         ],
         'terrasse-vague' => [
-            'title'    => 'Terrasse en moquette de pierre avec incrustation',
+            'title'    => 'Terrasse en revêtement de sol avec incrustation',
             'services' => ['moquette'],
             'place'    => '',
-            'text'     => 'Terrasse en moquette de pierre claire, bordure foncée et incrustations en forme de vague.',
+            'text'     => 'Terrasse en revêtement de sol claire, bordure foncée et incrustations en forme de vague.',
             'steps'    => [
                 ['real-terrasse', 'Résultat', 'Deux teintes associées pour dessiner un motif sur mesure.'],
             ],

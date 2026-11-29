@@ -5,7 +5,7 @@ function routes(): array
 {
     return [
         'home'            => ['fr' => '/',                             'en' => '/en/'],
-        'moquette'        => ['fr' => '/moquette-de-pierre/',          'en' => '/en/stone-carpet/'],
+        'moquette'        => ['fr' => '/revetement-de-sol/',           'en' => '/en/floor-coating/'],
         'carrelage'       => ['fr' => '/carrelage/',                   'en' => '/en/tiling/'],
         'ragreage'        => ['fr' => '/ragreage-chape/',              'en' => '/en/floor-levelling/'],
         'dalle'           => ['fr' => '/dalle-beton/',                 'en' => '/en/concrete-slab/'],

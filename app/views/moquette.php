@@ -25,7 +25,7 @@ partial('page_head', [
 <section class="split">
   <div class="shell split-in">
     <div class="split-media reveal">
-      <?php partial('photo', ['slot' => 'moquette-intro', 'alt' => 'Escalier extérieur en moquette de pierre', 'ratio' => '4/5', 'zoom' => true, 'big' => true]); ?>
+      <?php partial('photo', ['slot' => 'moquette-intro', 'alt' => 'Escalier extérieur en revêtement de sol', 'ratio' => '4/5', 'zoom' => true, 'big' => true]); ?>
     </div>
     <div class="split-copy">
       <?php partial('sec_head', ['eyebrow' => 'Le revêtement', 'slot' => 'moquette.intro_title']); ?>
@@ -61,7 +61,7 @@ partial('page_head', [
         <div class="sr-view" data-sr-view>
           <img class="sr-photo" data-sr-photo alt="" decoding="async">
           <canvas class="sr-canvas" data-sr-canvas aria-hidden="true"></canvas>
-          <span class="sr-busy" data-sr-busy hidden>Pose de la moquette…</span>
+          <span class="sr-busy" data-sr-busy hidden>Pose du revêtement…</span>
           <p class="sr-cap" aria-live="polite" data-sr-cap></p>
         </div>
         <p class="sr-note">Rendu indicatif : le sol est recomposé grain par grain à partir des couleurs de nos échantillons réels ; l’affichage dépend de votre écran. Nous vous présentons les échantillons lors de la visite.</p>
@@ -128,11 +128,11 @@ partial('page_head', [
   <div class="shell ba-in">
     <div class="ba-copy">
       <?php partial('sec_head', ['eyebrow' => 'Avant / après', 'title' => '<strong>Rénover</strong> <em>sans démolir.</em>']); ?>
-      <p class="prose reveal">Posée sur un béton existant, la moquette de pierre transforme une entrée fatiguée en accès lumineux et chaleureux. Faites glisser le curseur pour comparer.</p>
+      <p class="prose reveal">Posé sur un béton existant, le revêtement de sol transforme une entrée fatiguée en accès lumineux et chaleureux. Faites glisser le curseur pour comparer.</p>
       <?php if (media_is_illustration('moquette-avant')): ?><p class="muted small reveal">Visuel d’illustration.</p><?php endif ?>
     </div>
     <div class="ba reveal" data-ba style="--pos:50%">
-      <img src="<?= e($ap) ?>" alt="Après : entrée en moquette de pierre beige" loading="lazy" decoding="async">
+      <img src="<?= e($ap) ?>" alt="Après : entrée en revêtement de sol beige" loading="lazy" decoding="async">
       <div class="ba-before"><img src="<?= e($av) ?>" alt="Avant : entrée en béton brut" loading="lazy" decoding="async"></div>
       <span class="ba-lbl ba-l">Avant</span><span class="ba-lbl ba-r">Après</span>
       <span class="ba-handle" aria-hidden="true"></span>
@@ -154,4 +154,4 @@ partial('page_head', [
 <?php endif ?>
 
 <?php partial('faq', ['slot' => 'moquette.faq']); ?>
-<?php partial('cta_band', ['bg' => 'real-terrasse', 'title' => 'Votre sol en <em>moquette de pierre</em> ?', 'text' => 'Composez votre sol dans le showroom, puis envoyez-nous votre demande : nous revenons vers vous avec les échantillons.', 'ctas' => [['Demander un devis', url('contact') . '?sujet=moquette#formulaire'], ['Revenir au showroom', '#showroom']]]); ?>
+<?php partial('cta_band', ['bg' => 'real-terrasse', 'title' => 'Votre sol en <em>revêtement de sol</em> ?', 'text' => 'Composez votre sol dans le showroom, puis envoyez-nous votre demande : nous revenons vers vous avec les échantillons.', 'ctas' => [['Demander un devis', url('contact') . '?sujet=moquette#formulaire'], ['Revenir au showroom', '#showroom']]]); ?>
