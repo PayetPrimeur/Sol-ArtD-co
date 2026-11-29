@@ -96,19 +96,28 @@ $m2 = media_url('home-mosaique-2', true);
       <?php partial('sec_head', ['eyebrow' => 'Nos réalisations', 'slot' => 'home.real_title']); ?>
       <?= cp('home.real_text', ['class' => 'prose reveal']) ?>
     </div>
-    <div class="rt-grid">
-      <?php foreach (array_slice(realisations(), 0, 2, true) as $rk => $r): $first = $r['steps'][0]; $last = $r['steps'][count($r['steps']) - 1]; ?>
-      <a class="rt-card reveal" href="<?= e(url('realisations')) ?>#<?= e($rk) ?>">
-        <span class="rt-pair">
-          <span class="rt-ph"><img src="<?= e((string)media_url($first[0], true)) ?>" alt="" loading="lazy" decoding="async"><em>Avant</em></span>
-          <span class="rt-ph"><img src="<?= e((string)media_url($last[0], true)) ?>" alt="" loading="lazy" decoding="async"><em>Après</em></span>
-        </span>
-        <span class="rt-body">
-          <small><?= e(implode(' · ', array_map(fn($k) => service($k)['name'], $r['services']))) ?> · <?= count($r['steps']) ?> étapes</small>
-          <b><?= e($r['title']) ?></b>
-          <span class="svc-go">Voir le chantier<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M1 8h25M20 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
-        </span>
-      </a>
+    <?php $bas = [
+        ['renovation-sejour', 'ba-interieur', 'Rénovation d’un séjour', 'Du sol ragréé au carrelage effet bois posé', 'Ragréage · Carrelage', '1400/1019'],
+        ['amenagement-exterieur', 'ba-exterieur', 'Dalle béton extérieure', 'Du coulage à la dalle finie', 'Dalle béton', '1027/1400'],
+    ]; ?>
+    <p class="ba-hint reveal"><span aria-hidden="true">↔</span> Faites glisser le curseur sur les photos pour comparer avant et après.</p>
+    <div class="ba-duo">
+      <?php foreach ($bas as [$rk, $img, $t, $sub, $tags, $ratio]): ?>
+      <figure class="ba-mod reveal">
+        <div class="ba" data-ba style="--pos:50%;aspect-ratio:<?= e($ratio) ?>">
+          <img src="<?= e(asset('assets/photos/' . $img . '-apres.webp')) ?>" alt="<?= e($t) ?> — après" loading="lazy" decoding="async">
+          <div class="ba-before"><img src="<?= e(asset('assets/photos/' . $img . '-avant.webp')) ?>" alt="<?= e($t) ?> — avant" loading="lazy" decoding="async"></div>
+          <span class="ba-lbl ba-l">Avant</span><span class="ba-lbl ba-r">Après</span>
+          <span class="ba-handle" aria-hidden="true"></span>
+          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : <?= e($t) ?>">
+        </div>
+        <figcaption class="ba-cap">
+          <small><?= e($tags) ?></small>
+          <b><?= e($t) ?></b>
+          <span><?= e($sub) ?></span>
+          <a class="svc-go" href="<?= e(url('realisations')) ?>#<?= e($rk) ?>">Voir le chantier étape par étape<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M1 8h25M20 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </figcaption>
+      </figure>
       <?php endforeach ?>
     </div>
     <p class="center reveal"><a class="btn" href="<?= e(url('realisations')) ?>">Toutes nos réalisations</a></p>
