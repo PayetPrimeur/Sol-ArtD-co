@@ -139,3 +139,64 @@ body.adm{margin:0;background:var(--ivoire);color:var(--encre);font:400 1rem/1.55
 .lnk-del{justify-self:center;border:0;background:none;padding:4px;color:#6E615A;font:500 .84rem/1.2 "Albert Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lnk-del:hover{color:#B3261E}
 .rtag{text-transform:none!important;letter-spacing:0!important;font-size:.78rem!important;border-radius:6px}
+
+/* ===== Mise en page avec menu à gauche ===== */
+body.adm{background:#FBF4EA}
+.adm-app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.adm-nav{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px;padding:22px 14px 16px;background:linear-gradient(180deg,#6E1719,#4A1215);color:#F6E7DA;overflow-y:auto}
+.adm-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;padding:0 8px}
+.adm-brand span{font:400 1.35rem/1 "Mystery Quest","Albert Sans",cursive;display:grid;gap:4px}
+.adm-brand b{font-weight:400;color:#F3B66E}
+.adm-brand small{font:600 .72rem/1 "Albert Sans",sans-serif;opacity:.6}
+.adm-nav .adm-brand img{filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.adm-nav nav{display:grid;gap:2px}
+.nav-g{margin:16px 10px 6px;font:400 1.02rem/1 "Mystery Quest","Albert Sans",cursive;color:#F3B66E;opacity:.9}
+.nav-i{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:9px 12px;border:0;border-radius:10px;background:none;color:rgba(255,240,228,.82);font:500 .94rem/1.2 "Albert Sans",sans-serif;text-decoration:none;cursor:pointer;text-align:left;transition:background-color .15s,color .15s}
+.nav-i svg{width:20px;height:20px;flex:none;opacity:.85}
+.nav-i:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-i.on{background:#FBF4EA;color:#8B1A1E;font-weight:700}
+.nav-i.on svg{opacity:1}
+.nav-main{background:#D57A2C;color:#fff;font-weight:700;margin-bottom:4px;box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
+.nav-main:hover{background:#E58B3C}
+.nav-badge{margin-left:auto;min-width:22px;padding:3px 7px;border-radius:20px;background:#D57A2C;color:#fff;font:700 .74rem/1 "Albert Sans",sans-serif;font-style:normal;text-align:center}
+.nav-i.on .nav-badge{background:#8B1A1E}
+.nav-foot{margin-top:auto;display:grid;gap:2px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.nav-foot form{margin:0;display:block!important}
+.adm-main-wrap{min-width:0}
+.adm-app .adm-in{max-width:1180px;padding:clamp(24px,4vw,44px) clamp(18px,4vw,48px) 60px}
+.adm-mtop,.adm-scrim{display:none}
+/* Connexion */
+.adm-guest-in{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px}
+.adm-brand-lg span{font-size:2rem;color:#8B1A1E}
+.adm-guest .adm-card{margin:0;border-radius:16px;box-shadow:0 24px 60px -30px rgba(90,19,22,.45);border-color:rgba(110,23,25,.12);background:#fff}
+/* Titres et blocs */
+.adm h1{font-size:clamp(1.7rem,3vw,2.1rem);color:#1F2D4F;font-weight:750}
+.adm h2{color:#1F2D4F;font-weight:700}
+.card{background:#fff;border-color:rgba(110,23,25,.1);box-shadow:0 10px 24px -20px rgba(90,19,22,.45);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:#D57A2C}
+.card b{color:#8B1A1E}
+.soon{color:#D57A2C}
+.notice{background:#fff;border-color:#D57A2C;color:#2B2321}
+.resa-row,.cfield,.tbl{background:#fff;border-radius:12px}
+.resa-row{box-shadow:0 10px 24px -22px rgba(90,19,22,.45)}
+.tbl{overflow:hidden}
+.tbl th{letter-spacing:0;text-transform:none;font-size:.82rem;color:#6E615A}
+.langs label>span{letter-spacing:0;text-transform:none;font-size:.82rem}
+.adm-side p{letter-spacing:0;text-transform:none;font-size:.82rem}
+@media (max-width:960px){
+  .adm-app{grid-template-columns:1fr}
+  .adm-mtop{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#6E1719;color:#F6E7DA}
+  .adm-mtop .adm-brand span{font-size:1.2rem}
+  .adm-burger{display:grid;gap:5px;padding:10px;cursor:pointer}
+  .adm-burger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px}
+  .adm-nav{position:fixed;left:0;top:0;bottom:0;z-index:50;width:min(290px,84vw);transform:translateX(-100%);transition:transform .25s ease}
+  .adm-menu-cb:checked~.adm-nav{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.35)}
+  .adm-menu-cb:checked~.adm-scrim{display:block;position:fixed;inset:0;z-index:40;background:rgba(43,35,33,.4)}
+}
+.adm .adm-scrim{display:none}
+@media (min-width:961px){.adm .adm-mtop{display:none}}
+@media (max-width:960px){.adm .adm-menu-cb:checked~.adm-scrim{display:block}}
+.adm-brand>span{display:flex;flex-direction:column;gap:5px}
+.adm-brand i{font-style:normal;white-space:nowrap}
+.card.card-hero{background:linear-gradient(135deg,#8B1A1E,#5A1316);border:0}
+.card.card-hero:hover{border:0}
