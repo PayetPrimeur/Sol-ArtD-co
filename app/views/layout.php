@@ -26,8 +26,11 @@ $svcs    = services();
 <?php if (!empty($page['description'])): ?><meta property="og:description" content="<?= e($page['description']) ?>">
 <?php endif ?>
 <meta property="og:url" content="<?= e($canon) ?>">
+<meta property="og:image" content="<?= e($base . '/assets/img/og-image.jpg') ?>">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#1F2024">
 <link rel="icon" type="image/svg+xml" href="<?= e(asset('assets/img/favicon.svg')) ?>">
+<link rel="apple-touch-icon" href="<?= e(asset('assets/img/apple-touch-icon.png')) ?>">
 <link rel="preload" href="/assets/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/mystery-quest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
@@ -78,6 +81,7 @@ $svcs    = services();
         <img class="brand-mark" src="<?= e(asset('assets/img/logo-diamant.svg')) ?>" alt="" width="36" height="46" loading="lazy">
         <span class="brand-txt"><span class="brand-name">Sol <b>&amp;</b> ArtDéco</span></span>
       </a>
+      <p class="foot-slogan"><?= e(site('slogan')) ?></p>
       <p class="foot-tag"><?= e(site('tagline')) ?></p>
       <?php if (site('area') !== '' || show_notes()): ?><p class="foot-tag">Zone d’intervention : <?= site_or_todo('area') ?></p><?php endif ?>
       <?= social_render('social-foot') ?>

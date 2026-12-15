@@ -19,7 +19,7 @@ $m2 = media_url('home-mosaique-2', true);
     <div class="hero-vis" aria-hidden="true">
       <?php if ($m1): ?><span class="hv-photo"><img src="<?= e($m1) ?>" alt="" fetchpriority="high" decoding="async"></span><?php endif ?>
       <?php if ($m2): ?><span class="hv-photo2"><img src="<?= e($m2) ?>" alt="" decoding="async"></span><?php endif ?>
-      <span class="hv-diamond"><?= (string)file_get_contents(WWW_DIR . '/assets/img/logo-diamant-texture.svg') ?></span>
+      <span class="hv-diamond"><img src="<?= e(asset('assets/img/logo-diamant-photo.webp')) ?>" alt="" width="480" height="638" decoding="async"></span>
       <span class="hv-tag"><b>18</b>teintes de moquette de pierre</span>
     </div>
   </div>

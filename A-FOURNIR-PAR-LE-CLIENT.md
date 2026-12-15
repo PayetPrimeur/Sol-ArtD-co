@@ -3,13 +3,15 @@
 Document interne (non publié).
 
 ## Identité et coordonnées
-- Logo reçu (diamant en moquette de pierre, 141 px) : redessiné en vectoriel pour le site. Fichier source haute définition à demander pour l'impression
-- Adresse, téléphone, e-mail de contact, horaires
+- ✅ Logo HD reçu (photo 1080 × 1349) : diamant détouré dans la bannière d'accueil, image de partage (réseaux sociaux) et icône iPhone. Original : `www/assets/img/logo-client-hd.jpg`
+- ✅ Téléphone, e-mail (solartdeco33@gmail.com), horaires, polices (Mystery Quest + Albert Sans), slogan « Chaque projet est unique, comme vous ! »
+- **Adresse** (au moins la ville du siège, pour Google et les mentions légales)
 - **Zone d'intervention** (villes / département)
 - Réseaux sociaux (Facebook, Instagram…)
 
 ## Mentions légales (obligatoires)
-- Raison sociale, forme juridique, capital, SIREN, RCS ou Répertoire des métiers, TVA intracommunautaire
+- ✅ Numéro indiqué sur le flyer : 106 230 568 (9 chiffres = SIREN ; le SIRET complet en a 14)
+- Raison sociale, forme juridique, capital, RCS ou Répertoire des métiers, TVA intracommunautaire
 - Directeur de la publication
 - Assurance décennale (assureur, n° de contrat) — facultatif sur le site, rassurant pour les clients
 
@@ -17,7 +19,6 @@ Document interne (non publié).
 - Caractéristiques de la moquette de pierre : perméabilité, résistance UV, antidérapant, délai de séchage, entretien — selon la résine utilisée
 - Déroulés de chantier et prestations de chaque service
 - Le client fournit-il le carrelage ou seulement la pose ?
-- Autres services éventuels à ajouter au menu (terrassement, résine, béton désactivé…)
 
 ## Photos
 - Photos réelles d'allées, de plages de piscine et d'avant/après en moquette de pierre, pour remplacer les 3 visuels d'illustration (images de synthèse)

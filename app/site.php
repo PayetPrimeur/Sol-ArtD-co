@@ -8,13 +8,14 @@ function site(string $key): string
     $d = [
         'name'     => 'Sol & ArtDéco',
         'tagline'  => 'Entrepreneur spécialisé dans les revêtements de sol',
+        'slogan'   => 'Chaque projet est unique, comme vous !',
         'street'   => '',
         'zip'      => '',
         'city'     => '',
         'country'  => 'France',
         'area'     => '',   // zone d'intervention, ex. « Bordeaux et toute la Gironde »
         'phone'    => '07 43 32 54 31',
-        'email'    => '',
+        'email'    => 'solartdeco33@gmail.com',
     ];
     $v = config('site.' . $key);
     return is_string($v) && $v !== '' ? $v : ($d[$key] ?? '');

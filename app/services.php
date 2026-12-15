@@ -11,7 +11,7 @@ function services(): array
     return [
         'carrelage' => [
             'name'   => 'Revêtements de sols et de murs',
-            'menu'   => 'Carrelage, faïence, ragréage et chape',
+            'menu'   => 'Carrelage, parquet flottant, faïence, enduits décoratifs',
             'kicker' => 'Intérieur & extérieur',
             'icon'   => 'carrelage',
             'hero'   => 'carrelage-hero',
@@ -25,14 +25,14 @@ function services(): array
         ],
         'dalle' => [
             'name'   => 'Aménagements extérieurs',
-            'menu'   => 'Dalles béton, terrasses, cours, accès garage',
+            'menu'   => 'Allées, terrasses, cours, plages de piscine',
             'kicker' => 'Terrassement & béton',
             'icon'   => 'dalle',
             'hero'   => 'dalle-hero',
         ],
         'maconnerie' => [
             'name'   => 'Divers travaux de maçonnerie',
-            'menu'   => 'Murs, murets, enduits, clôtures',
+            'menu'   => 'Murs, murets, dalles, cloisons, clôtures, ragréage',
             'kicker' => 'Murs & extérieurs',
             'icon'   => 'mur',
             'hero'   => 'maconnerie-hero',
