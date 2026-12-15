@@ -826,6 +826,48 @@ details[open]>summary .faq-plus{background:var(--accent)}
 .js .reveal.mark.in{transform:none}
 .faq details[open] .faq-a{animation:motIn .45s var(--ease) both;opacity:0;transform:translateY(-6px)}
 
+
+/* ===== Typographie « artisanale » : pas de pastilles ni de petites capitales espacées ===== */
+/* Petits titres de section : écriture manuscrite du nom, comme sur le flyer */
+.eyebrow{display:block;font:400 1.3rem/1.2 var(--brand);letter-spacing:0;text-transform:none;color:var(--bordeaux)}
+.eyebrow::before{content:none}
+.eyebrow-light,.hero .eyebrow-light,.phead .eyebrow-light{color:var(--bordeaux)}
+.band .eyebrow,.method .eyebrow,.eyebrow-light.on-dark{color:var(--accent-clair)}
+.js .eyebrow.in::before{animation:none}
+/* Boutons : texte normal, coins doux plutôt que pilules */
+.btn{text-transform:none;letter-spacing:0;font:600 .95rem/1.2 var(--sans);border-radius:8px;padding:11px 22px}
+/* Libellés, liens « Découvrir », repères : casse normale */
+.svc-body small,.rt-body small,.ba-cap small{font:600 .86rem/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--accent-fonce)}
+.svc-card-lg .svc-body small{color:var(--accent-clair)}
+.svc-go{font:600 .92rem/1 var(--sans);letter-spacing:0;text-transform:none}
+.mark span{font:500 .98rem/1.35 var(--sans);letter-spacing:0;text-transform:none}
+.hv-tag{font:500 .9rem/1.3 var(--sans);letter-spacing:0;text-transform:none;width:190px}
+.rb{font:500 .86rem/1 var(--sans);letter-spacing:0;text-transform:none}
+.brand-txt small{font:500 .72rem/1 var(--sans);letter-spacing:.01em;text-transform:none}
+.foot-h{font:400 1.25rem/1 var(--brand);letter-spacing:0;text-transform:none;color:var(--accent-clair)}
+.photo figcaption{font:600 .85rem/1.2 var(--sans);letter-spacing:0;text-transform:none;border-radius:8px}
+.illus{font:500 .72rem/1.2 var(--sans);letter-spacing:0;text-transform:none;border-radius:4px}
+.mini-name{font:400 1.3rem/1 var(--brand);border-radius:0 6px 6px 0}
+/* Étiquettes sur les photos : petites plaques sobres */
+.ba-lbl,.rt-ph em{font:600 .78rem/1 var(--sans);letter-spacing:0;text-transform:none;border-radius:4px;padding:7px 10px}
+.real-n{border-radius:0 0 6px 0}
+/* Services d'une réalisation : liens soulignés, séparés par des points */
+.real-tags{gap:0}
+.real-tags a{font:600 .92rem/1.4 var(--sans);letter-spacing:0;text-transform:none;padding:0;background:none;border-radius:0;color:var(--bordeaux);text-decoration:underline;text-decoration-color:rgba(139,26,30,.3);text-underline-offset:4px}
+.real-tags a:hover{background:none;color:var(--bordeaux);text-decoration-color:currentColor}
+.real-tags a+a::before{content:"·";display:inline-block;margin:0 10px;color:var(--encre-2);text-decoration:none}
+.real-count{font:500 .9rem/1 var(--sans);letter-spacing:0;text-transform:none}
+/* Filtres : onglets soulignés au lieu de pastilles */
+.chips{gap:4px 22px;border-bottom:1px solid var(--ligne-douce)}
+.chips button,.sr-fams button{border:0;border-radius:0;background:none;padding:10px 0;min-height:0;font:500 .95rem/1.2 var(--sans);color:var(--encre-2);box-shadow:inset 0 -2px 0 transparent}
+.chips button[aria-pressed=true],.sr-fams button[aria-pressed=true]{background:none;color:var(--bordeaux);box-shadow:inset 0 -2px 0 var(--bordeaux)}
+.sr-fams{gap:2px 16px}
+.sr-fams button{font-size:.84rem;padding:6px 0}
+/* Showroom : onglets de scène en casse normale */
+.sr-scenes button{text-transform:none;letter-spacing:0;font:500 .92rem/1 var(--sans)}
+.sr-scenes{border-radius:8px}
+.sr-role small,.sr-zoom small{letter-spacing:0;text-transform:none;font-size:.74rem}
+
 /* ===== Responsive ===== */
 @media (max-width:1180px){
   .burger{display:grid}
@@ -884,7 +926,7 @@ details[open]>summary .faq-plus{background:var(--accent)}
   .sr-role{grid-template-columns:1fr;justify-items:center;text-align:center;gap:4px;padding:8px 4px}
   .sr-motifs{grid-template-columns:repeat(3,1fr)}
   .sr-scenes{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
-  .sr-scenes button{flex:none;padding:8px 12px;font-size:.62rem;letter-spacing:.04em;white-space:nowrap}
+  .sr-scenes button{flex:none;padding:8px 12px;font-size:.82rem;white-space:nowrap}
   .sr-panel{padding:14px}
   .sr-grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
   .hv-tag{right:0;padding:12px 14px}
@@ -892,7 +934,6 @@ details[open]>summary .faq-plus{background:var(--accent)}
   .lb{grid-template-columns:44px 1fr 44px}
   .lb-nav{width:40px;height:40px}
   .map{aspect-ratio:4/3}
-  .eyebrow{letter-spacing:.12em}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
