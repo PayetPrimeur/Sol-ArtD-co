@@ -57,9 +57,11 @@ Chantiers définis dans `realisations()` (`app/services.php`), étape par étape
 Trois images fournies par le client (allée de garage, plage de piscine, avant/après de l'entrée) sont des images de synthèse : elles portent la mention « Visuel d'illustration » et ne sont **pas** présentées comme des chantiers réels. La mention disparaît dès qu'une vraie photo est envoyée à leur place dans l'administration (`media_illustrations()` dans `app/media.php`).
 
 ## Où modifier quoi
-- **Sans toucher au code (administration `/admin/`)** : tous les textes des pages, les photos, les réseaux sociaux ; les demandes de devis reçues.
-- Coordonnées (adresse, téléphone, e-mail, zone d'intervention, horaires) : bloc `site` de `app/config.php` (vides = « à compléter » sur la version de test, masqués en production).
-- Titres Google : `app/seo.php` — Couleurs et typographies : début de `www/css/style.css` (bloc `:root`).
+- **Textes et photos (cliente)** : Administration › **Modifier mon site** (`/?edit=1`). Le site s'affiche avec une barre en bas : clic sur un texte = écriture sur place (gras, manuscrit), clic sur une photo = remplacement, clic sur une liste (FAQ, étapes, prestations, repères) = petite fenêtre avec ajout / suppression / ordre. Tout part en **brouillon** (table `site_drafts`), visible seulement en mode modification ; **Publier** met en ligne et garde l'état précédent dans l'**historique** (`site_history`, bouton « Revenir avant »).
+- **Coordonnées et horaires (cliente)** : Administration › Coordonnées (téléphone, e-mail, adresse, ville, zone, horaires). La **ville** est ajoutée automatiquement aux titres Google (`{ à ville}` dans `app/seo.php`) et au titre principal de l'accueil. Valeurs de secours : bloc `site` de `app/config.php`.
+- Réseaux sociaux, messages, sécurité : rubriques dédiées de l'administration. La page « Toutes les photos » reste disponible (liste).
+- **Restent dans le code** (structure, pas du contenu) : menu et noms des services (`app/services.php`), nuancier des 18 teintes, chantiers de « Nos réalisations » (textes), mentions légales (`app/config.php`, bloc `legal`), couleurs et mise en page (`www/css/style.css`).
+- Pour rendre un nouveau texte modifiable dans un gabarit : `ce('page.cle', 'Texte par défaut', 'p', ['class' => '…', 'data-label' => 'Nom lisible'])` ; pour une photo : un emplacement dans `media_slots()` + `media_url()`.
 
 ## Identité visuelle
 - Inspirée du logo du client (diamant noir et gris sur fond de moquette de pierre orange) : anthracite, gris pierre, orange terre cuite, coins coupés en facettes, losanges.

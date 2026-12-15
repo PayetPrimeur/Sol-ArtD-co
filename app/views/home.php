@@ -8,19 +8,19 @@ $m2 = media_url('home-mosaique-2', true);
   <div class="hero-tex" aria-hidden="true"></div>
   <div class="shell hero-in">
     <div class="hero-copy">
-      <?= cx('p', 'home.hero_eyebrow', ['class' => 'eyebrow eyebrow-light reveal']) ?>
-      <?= cx('h1', 'home.hero_title', ['class' => 'hero-title reveal']) ?>
+      <h1 class="eyebrow eyebrow-light hero-h1 reveal"><?= cx('span', 'home.hero_eyebrow') ?><?php if (site('city') !== ''): ?> <span class="hero-city">à <?= e(site('city')) ?></span><?php endif ?></h1>
+      <?= cx('p', 'home.hero_title', ['class' => 'hero-title reveal']) ?>
       <?= cx('p', 'home.hero_text', ['class' => 'hero-lead reveal']) ?>
       <div class="ctas reveal">
         <a class="btn btn-solid" href="<?= e(url('contact')) ?>#formulaire">Demander un devis</a>
         <a class="btn btn-ghost" href="<?= e(url('moquette')) ?>#showroom">Ouvrir le showroom</a>
       </div>
     </div>
-    <div class="hero-vis" aria-hidden="true">
-      <?php if ($m1): ?><span class="hv-photo"><img src="<?= e($m1) ?>" alt="" fetchpriority="high" decoding="async"></span><?php endif ?>
-      <?php if ($m2): ?><span class="hv-photo2"><img src="<?= e($m2) ?>" alt="" decoding="async"></span><?php endif ?>
+    <div class="hero-vis">
+      <?php if ($m1): ?><span class="hv-photo"><img src="<?= e($m1) ?>" alt="Escalier extérieur en moquette de pierre" fetchpriority="high" decoding="async"></span><?php endif ?>
+      <?php if ($m2): ?><span class="hv-photo2"><img src="<?= e($m2) ?>" alt="Allée en moquette de pierre avec motif vague" decoding="async"></span><?php endif ?>
       <span class="hv-diamond"><img src="<?= e(asset('assets/img/logo-diamant-photo.webp')) ?>" alt="" width="480" height="638" decoding="async"></span>
-      <span class="hv-tag"><b>18</b>teintes de moquette de pierre</span>
+      <span class="hv-tag"><b>18</b><?= ce('home.hero_tag', 'teintes de moquette de pierre', 'span', ['data-label' => 'Encart de la bannière']) ?></span>
     </div>
   </div>
   <div class="ribbon" aria-label="Nuancier de moquette de pierre">
@@ -34,7 +34,7 @@ $m2 = media_url('home-mosaique-2', true);
 
 <?php if ($marks = c_pairs('home.marks')): ?>
 <section class="marks" aria-label="Repères">
-  <div class="shell marks-in">
+  <div <?= c_wrap_attrs('home.marks', 'shell marks-in') ?>>
     <?php foreach ($marks as [$v, $l]): ?><div class="mark reveal"><b><?= e($v) ?></b><span><?= e($l) ?></span></div><?php endforeach ?>
   </div>
 </section>
@@ -49,7 +49,7 @@ $m2 = media_url('home-mosaique-2', true);
     <div class="svc-grid">
       <?php $i = 0; foreach ($svcs as $k => $s): $img = media_url($s['hero'], true); ?>
       <a class="svc-card reveal<?= $k === 'moquette' ? ' svc-card-lg' : '' ?>" href="<?= e(url($k)) ?>">
-        <span class="svc-img"><?php if ($img): ?><img src="<?= e($img) ?>" alt="" loading="lazy" decoding="async"><?php endif ?></span>
+        <span class="svc-img"><?php if ($img): ?><img src="<?= e($img) ?>" alt="<?= e($s['name']) ?>" loading="lazy" decoding="async"><?php endif ?></span>
         <span class="svc-body">
           <span class="svc-n"><?= sprintf('%02d', ++$i) ?></span>
           <span class="svc-ico"><?= service_icon($s['icon']) ?></span>
@@ -67,7 +67,7 @@ $m2 = media_url('home-mosaique-2', true);
 <section class="teaser" aria-labelledby="teaser-t">
   <div class="shell teaser-in">
     <div class="teaser-copy">
-      <p class="eyebrow eyebrow-light reveal"><span>Showroom en ligne</span></p>
+      <?= ce('home.showroom_eyebrow', 'Showroom en ligne', 'p', ['class' => 'eyebrow eyebrow-light reveal', 'data-label' => 'Petit titre manuscrit']) ?>
       <?= cx('h2', 'home.showroom_title', ['class' => 'reveal', 'id' => 'teaser-t']) ?>
       <?= cx('p', 'home.showroom_text', ['class' => 'reveal']) ?>
       <div class="ctas reveal">
@@ -97,24 +97,24 @@ $m2 = media_url('home-mosaique-2', true);
       <?= cp('home.real_text', ['class' => 'prose reveal']) ?>
     </div>
     <?php $bas = [
-        ['renovation-sejour', 'ba-interieur', 'Rénovation d’un séjour', 'Du sol ragréé au carrelage effet bois posé', 'Revêtements de sols', '1400/1019'],
-        ['amenagement-exterieur', 'ba-exterieur', 'Dalle béton extérieure', 'Du coulage à la dalle finie', 'Aménagements extérieurs', '1027/1400'],
+        ['renovation-sejour', 'ba-interieur', 'Rénovation d’un séjour', 'Du sol ragréé au carrelage effet bois posé', 'Revêtements de sols', '1400/1019', 'home.ba1'],
+        ['amenagement-exterieur', 'ba-exterieur', 'Dalle béton extérieure', 'Du coulage à la dalle finie', 'Aménagements extérieurs', '1027/1400', 'home.ba2'],
     ]; ?>
-    <p class="ba-hint reveal"><span aria-hidden="true">↔</span> Faites glisser le curseur sur les photos pour comparer avant et après.</p>
+    <p class="ba-hint reveal"><span aria-hidden="true">↔</span> <?= ce('home.ba_hint', 'Faites glisser le curseur sur les photos pour comparer avant et après.', 'span', ['data-label' => 'Aide sous le titre']) ?></p>
     <div class="ba-duo">
-      <?php foreach ($bas as [$rk, $img, $t, $sub, $tags, $ratio]): ?>
+      <?php foreach ($bas as [$rk, $img, $t, $sub, $tags, $ratio, $bk]): $t = trim((string)(content_rows()[$bk . '_title']['fr'] ?? $t)); ?>
       <figure class="ba-mod reveal">
         <div class="ba" data-ba style="--pos:50%;aspect-ratio:<?= e($ratio) ?>">
-          <img src="<?= e(asset('assets/photos/' . $img . '-apres.webp')) ?>" alt="<?= e($t) ?> — après" loading="lazy" decoding="async">
-          <div class="ba-before"><img src="<?= e(asset('assets/photos/' . $img . '-avant.webp')) ?>" alt="<?= e($t) ?> — avant" loading="lazy" decoding="async"></div>
+          <img src="<?= e(media_url($img . '-apres')) ?>" alt="<?= e($t) ?> — après" loading="lazy" decoding="async">
+          <div class="ba-before"><img src="<?= e(media_url($img . '-avant')) ?>" alt="<?= e($t) ?> — avant" loading="lazy" decoding="async"></div>
           <span class="ba-lbl ba-l">Avant</span><span class="ba-lbl ba-r">Après</span>
           <span class="ba-handle" aria-hidden="true"></span>
           <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : <?= e($t) ?>">
         </div>
         <figcaption class="ba-cap">
-          <small><?= e($tags) ?></small>
-          <b><?= e($t) ?></b>
-          <span><?= e($sub) ?></span>
+          <?= ce($bk . '_tags', $tags, 'small', ['data-label' => 'Catégorie']) ?>
+          <?= ce($bk . '_title', $t, 'b', ['data-label' => 'Titre de l’avant / après']) ?>
+          <?= ce($bk . '_sub', $sub, 'span', ['data-label' => 'Sous-titre']) ?>
           <a class="svc-go" href="<?= e(url('realisations')) ?>#<?= e($rk) ?>">Voir le chantier étape par étape<svg viewBox="0 0 28 16" aria-hidden="true"><path d="M1 8h25M20 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </figcaption>
       </figure>

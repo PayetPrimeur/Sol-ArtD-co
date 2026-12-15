@@ -18,6 +18,12 @@ if ($path !== '/' && !str_ends_with($path, '/') && route_match($path . '/') !== 
 
 $match = route_match($path);
 if ($match === null) not_found();
+if (isset($_GET['edit'])) {
+    // Éditeur visuel : réservé à l'administratrice connectée
+    if (!edit_mode()) { header('Location: /admin/'); exit; }
+    header('Cache-Control: no-store');
+    header('X-Robots-Tag: noindex, nofollow');
+}
 [$page, $params, $lang] = $match;
 lang($lang);
 

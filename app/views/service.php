@@ -8,7 +8,7 @@ partial('page_head', [
     'h1_slot'   => $key . '.hero_title',
     'lead_slot' => $key . '.hero_lead',
     'bg'        => $s['hero'],
-    'crumb'     => '<span>Nos services</span><span aria-hidden="true">/</span><span aria-current="page">' . e($s['name']) . '</span>',
+    'alt'       => $s['name'],
     'ctas'      => [['Demander un devis', url('contact') . '?sujet=' . $key . '#formulaire'], ['Voir nos réalisations', url('realisations') . '?service=' . $key]],
 ]);
 ?>
@@ -43,7 +43,7 @@ partial('page_head', [
 <?php if ($steps = c_pairs($key . '.steps')): ?>
 <section class="process">
   <div class="shell">
-    <?php partial('sec_head', ['eyebrow' => 'Déroulement du chantier', 'title' => '<strong>Étape</strong> <em>par étape.</em>']); ?>
+    <?php partial('sec_head', ['eyebrow' => 'Déroulement du chantier', 'tslot' => $key . '.steps_title', 'title' => '**Étape** *par étape.*']); ?>
     <ol <?= c_wrap_attrs($key . '.steps', 'proc reveal') ?>>
       <?php foreach ($steps as $n => [$t, $x]): ?><li><span class="proc-n"><?= sprintf('%02d', $n + 1) ?></span><b><?= c_inline($t) ?></b><span><?= c_inline($x) ?></span></li><?php endforeach ?>
     </ol>
@@ -54,7 +54,7 @@ partial('page_head', [
 <?php if ($reals): ?>
 <section class="svc-reals">
   <div class="shell">
-    <?php partial('sec_head', ['eyebrow' => 'En images', 'title' => '<strong>Nos chantiers</strong> <em>en ' . e(mb_strtolower($s['name'])) . '.</em>']); ?>
+    <?php partial('sec_head', ['eyebrow' => 'En images', 'tslot' => $key . '.gal_title', 'title' => '**Nos chantiers** *en ' . mb_strtolower($s['name']) . '.*']); ?>
     <div class="gal">
       <?php foreach ($reals as $rk => $r): foreach ($r['steps'] as $n => [$slot, $t]): ?>
       <?php partial('photo', ['slot' => $slot, 'alt' => $r['title'] . ' — ' . $t, 'cap' => $r['title'] . ' — ' . ($n + 1) . '. ' . $t, 'ratio' => '1/1', 'zoom' => true, 'group' => $key, 'class' => 'gal-item reveal']); ?>
@@ -69,7 +69,7 @@ partial('page_head', [
 
 <section class="others">
   <div class="shell">
-    <?php partial('sec_head', ['eyebrow' => 'Nos autres services', 'title' => '<strong>Un seul interlocuteur</strong> <em>pour tout le chantier.</em>']); ?>
+    <?php partial('sec_head', ['eyebrow' => 'Nos autres services', 'tslot' => 'commun.others_title', 'title' => '**Un seul interlocuteur** *pour tout le chantier.*']); ?>
     <div class="oth-grid">
       <?php foreach ($others as $k => $o): ?>
       <a class="oth reveal" href="<?= e(url($k)) ?>"><span class="dd-ico"><?= service_icon($o['icon']) ?></span><span><b><?= e($o['name']) ?></b><small><?= e($o['menu']) ?></small></span></a>
@@ -78,4 +78,4 @@ partial('page_head', [
   </div>
 </section>
 
-<?php partial('cta_band', ['title' => 'Votre projet de <em>' . e(mb_strtolower($s['name'])) . '</em> ?', 'text' => 'Décrivez-nous votre projet : nous revenons vers vous pour une visite et un devis détaillé.', 'ctas' => [['Demander un devis', url('contact') . '?sujet=' . $key . '#formulaire'], ['Nous appeler', site('phone') !== '' ? phone_href(site('phone')) : url('contact')]]]); ?>
+<?php partial('cta_band', ['tslot' => $key . '.cta_title', 'xslot' => $key . '.cta_text', 'title' => 'Votre projet de *' . mb_strtolower($s['name']) . '* ?', 'text' => 'Décrivez-nous votre projet : nous revenons vers vous pour une visite et un devis détaillé.', 'ctas' => [['Demander un devis', url('contact') . '?sujet=' . $key . '#formulaire'], ['Nous appeler', site('phone') !== '' ? phone_href(site('phone')) : url('contact')]]]); ?>

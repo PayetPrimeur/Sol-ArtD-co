@@ -5,25 +5,26 @@ declare(strict_types=1);
 function seo_pages(): array
 {
     return [
+        // {ville} est remplacé par la ville renseignée dans Administration › Coordonnées (sinon retiré).
         'home' => [
-            'Sol & ArtDéco – Revêtements de sols et de murs, moquette de pierre, aménagements extérieurs',
-            'Sol & ArtDéco, entrepreneur spécialisé dans les revêtements de sol : carrelage et faïence, moquette de pierre et résine, aménagements extérieurs et travaux de maçonnerie. Showroom de teintes en ligne et devis sur demande.',
+            'Moquette de pierre, carrelage et revêtements de sol{ à ville} | Sol & ArtDéco',
+            'Sol & ArtDéco, entrepreneur spécialisé dans les revêtements de sol{ à ville} : moquette de pierre et résine, carrelage, parquet flottant, faïence, aménagements extérieurs et maçonnerie. Devis gratuit.',
         ],
         'carrelage' => [
-            'Revêtements de sols et de murs – Carrelage, faïence, ragréage | Sol & ArtDéco',
-            'Pose de carrelage au sol et au mur, faïence, ragréage et chape : dépose de l’ancien revêtement, préparation du support et finitions soignées, à l’intérieur comme à l’extérieur.',
+            'Pose de carrelage, faïence et parquet flottant{ à ville} | Sol & ArtDéco',
+            'Pose de carrelage au sol et au mur, faïence, parquet flottant, ragréage et chape{ à ville}. Dépose de l’ancien revêtement, préparation du support et finitions soignées.',
         ],
         'moquette' => [
-            'Moquette de pierre & résine – Allées, terrasses, escaliers | Sol & ArtDéco',
-            'Application de moquette de pierre et de résine pour allées, terrasses, escaliers et plages de piscine. Composez votre sol dans notre showroom en ligne parmi 18 teintes.',
+            'Moquette de pierre et sol en résine{ à ville} | Sol & ArtDéco',
+            'Moquette de pierre et résine pour allées, terrasses, escaliers et plages de piscine{ à ville}. Composez votre sol en ligne parmi 18 teintes, devis gratuit.',
         ],
         'dalle' => [
-            'Aménagements extérieurs – Dalle béton, terrasse, accès garage | Sol & ArtDéco',
-            'Aménagements extérieurs : terrassement, dalles béton armé pour terrasses, cours, allées et accès garage, prêtes à recevoir votre revêtement.',
+            'Aménagement extérieur et dalle béton{ à ville} | Sol & ArtDéco',
+            'Terrasses, allées, cours, accès garage et plages de piscine{ à ville} : terrassement, dalle béton armé et revêtement extérieur durable.',
         ],
         'maconnerie' => [
-            'Travaux de maçonnerie – Murs, murets, clôtures | Sol & ArtDéco',
-            'Divers travaux de maçonnerie : murs et murets en blocs béton, enduits, clôtures et petites reprises autour de la maison.',
+            'Maçonnerie : murs, murets et clôtures{ à ville} | Sol & ArtDéco',
+            'Travaux de maçonnerie{ à ville} : murs et murets en blocs béton, enduits, clôtures, cloisons, dalles et ragréage.',
         ],
         'realisations' => [
             'Nos réalisations – Chantiers en images | Sol & ArtDéco',
@@ -47,7 +48,9 @@ function seo_pages(): array
 function seo_for(string $key): array
 {
     [$title, $desc] = seo_pages()[$key];
-    return ['title' => $title, 'description' => $desc];
+    $city = site('city');
+    $fill = static fn(string $t): string => (string)preg_replace('/\{([^{}]*)ville\}/u', $city !== '' ? '${1}' . $city : '', $t);
+    return ['title' => $fill($title), 'description' => $fill($desc)];
 }
 
 function business_jsonld(): string

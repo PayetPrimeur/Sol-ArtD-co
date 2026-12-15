@@ -868,6 +868,11 @@ details[open]>summary .faq-plus{background:var(--accent)}
 .sr-scenes{border-radius:8px}
 .sr-role small,.sr-zoom small{letter-spacing:0;text-transform:none;font-size:.74rem}
 
+/* Titre principal de l'accueil (h1 pour Google) et accroche */
+.hero-h1{margin:0}
+.hero-title{margin:0;font-family:var(--display);font-weight:700;letter-spacing:-.015em}
+.hero-title em{font-family:var(--brand);font-weight:400;font-style:normal;letter-spacing:0;color:var(--bordeaux)}
+
 /* ===== Responsive ===== */
 @media (max-width:1180px){
   .burger{display:grid}

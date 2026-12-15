@@ -31,6 +31,13 @@ function content_rows(bool $reload = false): array
         } catch (Throwable) {
             $rows = [];
         }
+        if (edit_mode()) {
+            // Mode édition : les brouillons remplacent le texte publié (null = texte d'origine)
+            foreach (drafts()['text'] as $slot => $v) {
+                if ($v === null) unset($rows[$slot]);
+                else $rows[$slot] = ['slot' => $slot, 'fr' => $v, 'en' => (string)($rows[$slot]['en'] ?? ''), 'validated' => 1];
+            }
+        }
     }
     return $rows;
 }
@@ -58,7 +65,7 @@ function c(string $slot): string
 {
     $v = trim(content_raw($slot));
     if ($v === '') return '';
-    if (content_pending($slot) !== null && is_production()) return '';
+    if (content_pending($slot) !== null && is_production() && !edit_mode()) return '';
     return $v;
 }
 
@@ -76,6 +83,11 @@ function c_inline(string $s): string
 
 function c_attrs(string $slot, array $attrs): string
 {
+    if (edit_mode() && ($d = content_defs()[$slot] ?? null) !== null && $d['type'] !== 'bool') {
+        edit_registry('text', $slot, ['label' => $d['label'], 'type' => $d['type'], 'max' => (int)$d['max'], 'default' => (string)$d['fr']]);
+        $attrs['data-edit'] = $slot;
+        $attrs['data-type'] = $d['type'];
+    }
     if (show_notes() && ($why = content_pending($slot)) !== null) {
         $attrs['class'] = trim(($attrs['class'] ?? '') . ' is-pending');
         $attrs['data-check'] = t('À valider : ', 'To be validated: ') . $why;
@@ -87,15 +99,17 @@ function c_attrs(string $slot, array $attrs): string
 
 function cx(string $tag, string $slot, array $attrs = []): string
 {
+    if (edit_mode()) $attrs['data-render'] = 'inline';
     $v = c($slot);
-    if ($v === '') return '';
+    if ($v === '') return edit_mode() ? '<' . $tag . c_attrs($slot, ['class' => trim(($attrs['class'] ?? '') . ' edit-empty')] + $attrs) . '></' . $tag . '>' : '';
     return '<' . $tag . c_attrs($slot, $attrs) . '>' . c_inline($v) . '</' . $tag . '>';
 }
 
 function cp(string $slot, array $attrs = []): string
 {
+    if (edit_mode()) $attrs['data-render'] = 'block';
     $v = c($slot);
-    if ($v === '') return '';
+    if ($v === '') return edit_mode() ? '<div' . c_attrs($slot, ['class' => trim(($attrs['class'] ?? 'prose') . ' edit-empty')] + $attrs) . '></div>' : '';
     $html = '';
     foreach (preg_split('/\R{2,}/', $v) ?: [] as $para) {
         $para = trim($para);

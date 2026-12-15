@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 var root=document.documentElement;
-var calm=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+var calm=window.matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.classList.contains("is-editing");
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
 
 /* ---------- Menu mobile ---------- */

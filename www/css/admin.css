@@ -103,3 +103,19 @@ body.adm{margin:0;background:var(--ivoire);color:var(--encre);font:400 1rem/1.55
 
 .adm-brand{display:inline-flex;align-items:center;gap:12px}
 .adm-brand img{height:40px;width:auto}
+
+/* Accès à l'éditeur visuel */
+.card-hero{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;margin:0 0 20px;padding:24px 26px;border-radius:14px;background:linear-gradient(135deg,#8B1A1E,#5A1316);color:#fff;text-decoration:none;box-shadow:0 18px 40px -22px rgba(90,19,22,.6);transition:transform .2s}
+.card-hero:hover{transform:translateY(-2px)}
+.ch-ico{grid-row:span 2;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#D57A2C;font-size:1.6rem}
+.ch-txt{display:grid;gap:4px}
+.ch-txt b{font:400 1.6rem/1.1 "Mystery Quest","Albert Sans",cursive}
+.ch-txt span{opacity:.85;max-width:60ch}
+.ch-tag{grid-column:2;justify-self:start;padding:5px 10px;border-radius:6px;background:rgba(255,255,255,.16);font-size:.85rem;font-weight:600}
+.hours-edit{margin:8px 0 18px;padding:14px 16px;border:1px solid rgba(110,23,25,.15);border-radius:10px;display:grid;gap:8px}
+.hours-edit legend{font-weight:700;padding:0 6px}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.hrow b{width:90px}
+.hrow input[type=time]{width:auto!important;height:auto!important;min-height:36px;padding:6px 8px;border:1px solid rgba(110,23,25,.25);border-radius:6px;font:inherit}
+.card.card-hero,.card.card-hero b,.card.card-hero span{color:#fff}
+.card.card-hero .ch-ico{color:#fff}

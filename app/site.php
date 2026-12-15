@@ -17,13 +17,39 @@ function site(string $key): string
         'phone'    => '07 43 32 54 31',
         'email'    => 'solartdeco33@gmail.com',
     ];
+    if (in_array($key, site_info_keys(), true)) {
+        $a = trim((string)(site_texts_map()['info.' . $key]['fr'] ?? ''));
+        if ($a !== '') return $a;   // modifié dans l'administration (Coordonnées)
+    }
     $v = config('site.' . $key);
     return is_string($v) && $v !== '' ? $v : ($d[$key] ?? '');
+}
+
+/** Coordonnées modifiables par la cliente dans l'administration (page « Coordonnées »). */
+function site_info_keys(): array
+{
+    return ['phone', 'email', 'street', 'zip', 'city', 'area'];
+}
+
+function hour_label(string $t): string
+{
+    if (!preg_match('/^(\d{1,2}):(\d{2})$/', $t, $m)) return $t;
+    return (int)$m[1] . ' h' . ($m[2] !== '00' ? ' ' . $m[2] : '');
 }
 
 /** Horaires d'ouverture : [jour, créneau ou '' si fermé, code schema.org, ouverture, fermeture]. */
 function opening_hours(): array
 {
+    $saved = json_decode((string)(site_texts_map()['info.hours']['fr'] ?? ''), true);
+    if (is_array($saved) && count($saved) === 7) {
+        $days = [['Lundi', 'Mo'], ['Mardi', 'Tu'], ['Mercredi', 'We'], ['Jeudi', 'Th'], ['Vendredi', 'Fr'], ['Samedi', 'Sa'], ['Dimanche', 'Su']];
+        $out = [];
+        foreach ($days as $i => [$day, $code]) {
+            [$o, $c] = [(string)($saved[$i][0] ?? ''), (string)($saved[$i][1] ?? '')];
+            $out[] = $o !== '' && $c !== '' ? [$day, hour_label($o) . ' – ' . hour_label($c), $code, $o, $c] : [$day, '', $code, '', ''];
+        }
+        return $out;
+    }
     return [
         ['Lundi',    '8 h 30 – 18 h',    'Mo', '08:30', '18:00'],
         ['Mardi',    '8 h 30 – 18 h',    'Tu', '08:30', '18:00'],

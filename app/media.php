@@ -13,6 +13,10 @@ function media_slots(): array
         'home-mosaique-1'   => ['Accueil', 'Mosaïque de la bannière — grande photo (escalier, terrasse…)', 'image'],
         'home-mosaique-2'   => ['Accueil', 'Mosaïque de la bannière — deuxième photo', 'image'],
         'home-methode'      => ['Accueil', 'Bloc « Notre méthode » (photo de chantier)', 'image'],
+        'ba-interieur-avant' => ['Accueil', 'Avant / après n° 1 — photo AVANT (même cadrage que l’après)', 'image'],
+        'ba-interieur-apres' => ['Accueil', 'Avant / après n° 1 — photo APRÈS', 'image'],
+        'ba-exterieur-avant' => ['Accueil', 'Avant / après n° 2 — photo AVANT (même cadrage que l’après)', 'image'],
+        'ba-exterieur-apres' => ['Accueil', 'Avant / après n° 2 — photo APRÈS', 'image'],
         'bandeau-fond'      => ['Toutes les pages', 'Grand fond du bandeau « Demander un devis »', 'image'],
         'moquette-hero'     => ['Moquette de pierre & résine', 'Grande photo d’en-tête de page', 'image'],
         'moquette-intro'    => ['Moquette de pierre & résine', 'Photo de présentation', 'image'],
@@ -51,6 +55,10 @@ function media_defaults(): array
         'home-mosaique-2'   => $p('moquette-terrasse-vague'),
         'home-methode'      => $p('renovation-3-pose'),
         'bandeau-fond'      => $p('exterieur-5-mur-fini'),
+        'ba-interieur-avant' => $p('ba-interieur-avant'),
+        'ba-interieur-apres' => $p('ba-interieur-apres'),
+        'ba-exterieur-avant' => $p('ba-exterieur-avant'),
+        'ba-exterieur-apres' => $p('ba-exterieur-apres'),
         'moquette-hero'     => $p('moquette-allee-garage'),
         'moquette-intro'    => $p('moquette-escalier'),
         'moquette-allee'    => $p('moquette-allee-garage'),
@@ -105,11 +113,25 @@ function media_map(bool $reload = false): array
         } catch (Throwable) {
             $map = [];
         }
+        if (edit_mode()) {
+            foreach (drafts()['media'] as $slot => $f) {
+                if ($f === null) unset($map[$slot]);
+                elseif (image_name_ok($f)) $map[$slot] = $f;
+            }
+        }
     }
     return $map;
 }
 
 function media_url(string $slot, bool $thumb = false): ?string
+{
+    if (edit_mode() && ($media_slots_kind = media_slots()[$slot][2] ?? null) !== null && $media_slots_kind !== 'pdf') {
+        edit_registry('media', $slot, ['url' => media_url_raw($slot, false), 'thumb' => media_url_raw($slot, true)]);
+    }
+    return media_url_raw($slot, $thumb);
+}
+
+function media_url_raw(string $slot, bool $thumb = false): ?string
 {
     $f = media_map()[$slot] ?? null;
     if ($f === null) {

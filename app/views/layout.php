@@ -7,7 +7,7 @@ $canon   = $base . $path;
 $svcs    = services();
 ?>
 <!doctype html>
-<html lang="fr">
+<html lang="fr"<?= edit_mode() ? ' class="is-editing"' : '' ?>>
 <head>
 <meta charset="utf-8">
 <script nonce="<?= CSP_NONCE ?>">document.documentElement.classList.add("js")</script>
@@ -81,7 +81,7 @@ $svcs    = services();
         <img class="brand-mark" src="<?= e(asset('assets/img/logo-diamant.svg')) ?>" alt="" width="36" height="46" loading="lazy">
         <span class="brand-txt"><span class="brand-name">Sol <b>&amp;</b> ArtDéco</span></span>
       </a>
-      <p class="foot-slogan"><?= e(site('slogan')) ?></p>
+      <?= ce('commun.slogan', site('slogan'), 'p', ['class' => 'foot-slogan', 'data-label' => 'Slogan']) ?>
       <p class="foot-tag"><?= e(site('tagline')) ?></p>
       <?php if (site('area') !== '' || show_notes()): ?><p class="foot-tag">Zone d’intervention : <?= site_or_todo('area') ?></p><?php endif ?>
       <?= social_render('social-foot') ?>
@@ -134,5 +134,10 @@ $svcs    = services();
 <?php if (show_notes()): ?><p class="preprod" aria-hidden="true">Préproduction · non indexée</p>
 <?php endif ?>
 <script nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/site.js')) ?>"></script>
+<?php if (edit_mode()): ?>
+<link rel="stylesheet" href="<?= e(asset('css/editor.css')) ?>">
+<script type="application/json" id="edit-data"><?= json_encode(edit_payload(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<script nonce="<?= CSP_NONCE ?>" src="<?= e(asset('js/editor.js')) ?>"></script>
+<?php endif ?>
 </body>
 </html>

@@ -18,7 +18,7 @@ partial('page_head', [
     'h1_slot'   => 'moquette.hero_title',
     'lead_slot' => 'moquette.hero_lead',
     'bg'        => $s['hero'],
-    'crumb'     => '<span>Nos services</span><span aria-hidden="true">/</span><span aria-current="page">' . e($s['name']) . '</span>',
+    'alt'       => $s['name'],
     'ctas'      => [['Composer mon sol', '#showroom'], ['Demander un devis', url('contact') . '?sujet=moquette#formulaire']],
 ]);
 ?>
@@ -127,8 +127,8 @@ partial('page_head', [
 <section class="ba-sec">
   <div class="shell ba-in">
     <div class="ba-copy">
-      <?php partial('sec_head', ['eyebrow' => 'Avant / après', 'title' => '<strong>Rénover</strong> <em>sans démolir.</em>']); ?>
-      <p class="prose reveal">Posée sur un béton existant, la moquette de pierre transforme une entrée fatiguée en accès lumineux et chaleureux. Faites glisser le curseur pour comparer.</p>
+      <?php partial('sec_head', ['eyebrow' => 'Avant / après', 'tslot' => 'moquette.ba_title', 'title' => '**Rénover** *sans démolir.*']); ?>
+      <?= ce('moquette.ba_text', 'Posée sur un béton existant, la moquette de pierre transforme une entrée fatiguée en accès lumineux et chaleureux. Faites glisser le curseur pour comparer.', 'div', ['class' => 'prose reveal', 'data-label' => 'Texte de l’avant / après'], 'text') ?>
       <?php if (media_is_illustration('moquette-avant')): ?><p class="muted small reveal">Visuel d’illustration.</p><?php endif ?>
     </div>
     <div class="ba reveal" data-ba style="--pos:50%">
@@ -145,7 +145,7 @@ partial('page_head', [
 <?php if ($steps = c_pairs('moquette.steps')): ?>
 <section class="process">
   <div class="shell">
-    <?php partial('sec_head', ['eyebrow' => 'La pose', 'title' => '<strong>Étape</strong> <em>par étape.</em>']); ?>
+    <?php partial('sec_head', ['eyebrow' => 'La pose', 'tslot' => 'moquette.steps_title', 'title' => '**Étape** *par étape.*']); ?>
     <ol <?= c_wrap_attrs('moquette.steps', 'proc reveal') ?>>
       <?php foreach ($steps as $n => [$t, $x]): ?><li><span class="proc-n"><?= sprintf('%02d', $n + 1) ?></span><b><?= c_inline($t) ?></b><span><?= c_inline($x) ?></span></li><?php endforeach ?>
     </ol>
@@ -154,4 +154,4 @@ partial('page_head', [
 <?php endif ?>
 
 <?php partial('faq', ['slot' => 'moquette.faq']); ?>
-<?php partial('cta_band', ['bg' => 'real-terrasse', 'title' => 'Votre sol en <em>moquette de pierre</em> ?', 'text' => 'Composez votre sol dans le showroom, puis envoyez-nous votre demande : nous revenons vers vous avec les échantillons.', 'ctas' => [['Demander un devis', url('contact') . '?sujet=moquette#formulaire'], ['Revenir au showroom', '#showroom']]]); ?>
+<?php partial('cta_band', ['bg' => 'real-terrasse', 'tslot' => 'moquette.cta_title', 'xslot' => 'moquette.cta_text', 'title' => 'Votre sol en *moquette de pierre* ?', 'text' => 'Composez votre sol dans le showroom, puis envoyez-nous votre demande : nous revenons vers vous avec les échantillons.', 'ctas' => [['Demander un devis', url('contact') . '?sujet=moquette#formulaire'], ['Revenir au showroom', '#showroom']]]); ?>

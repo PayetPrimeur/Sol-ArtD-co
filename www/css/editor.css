@@ -1,0 +1,132 @@
+/* Sol & ArtDéco — éditeur visuel (chargé seulement en mode modification) */
+.is-editing body{padding-bottom:84px}
+.is-editing .reveal,.is-editing .hero-vis>*{opacity:1!important;transform:none!important}
+.is-editing .ba-range{pointer-events:none}
+.is-editing .sparkles{display:none}
+.ed-locked{overflow:hidden}
+
+/* Zones modifiables */
+.is-editing [data-edit]{cursor:text;border-radius:4px;transition:outline-color .15s,background-color .15s;outline:2px dashed transparent;outline-offset:4px}
+.is-editing [data-edit]:hover{outline-color:rgba(213,122,44,.75);background-color:rgba(255,247,236,.35)}
+.is-editing [data-edit][data-type=list],.is-editing [data-edit][data-type=pairs],.is-editing [data-edit][data-type=faq]{cursor:pointer}
+.is-editing [data-edit][data-type=list]:hover,.is-editing [data-edit][data-type=pairs]:hover,.is-editing [data-edit][data-type=faq]:hover{outline-color:rgba(31,45,79,.45);background-color:transparent}
+.is-editing [data-edit].ed-on{outline:2px solid #D57A2C;outline-offset:6px;background:#fff;color:#2B2321;cursor:text;box-shadow:0 0 0 9999px rgba(43,35,33,.12)}
+.is-editing .band [data-edit].ed-on,.is-editing .method [data-edit].ed-on,.is-editing .foot [data-edit].ed-on{color:#2B2321}
+.is-editing [data-edit].ed-saving{opacity:.5}
+.is-editing .ed-is-draft{box-shadow:inset 3px 0 0 #D57A2C}
+.is-editing img.ed-is-draft{box-shadow:0 0 0 3px #D57A2C}
+.is-editing .ed-is-pending{outline:2px dashed rgba(179,38,30,.55)}
+.is-editing .edit-empty{display:block;min-height:1.4em;min-width:8em}
+.is-editing .edit-empty:empty::before{content:"Vide — cliquez pour écrire";font:italic 400 .9rem/1.4 "Albert Sans",sans-serif;color:#A08F86}
+.is-editing img[data-edit-img]{cursor:pointer}
+
+/* Étiquette au survol */
+.ed-tag{position:fixed;z-index:9990;pointer-events:none;padding:5px 10px;border-radius:6px;background:#1F2D4F;color:#fff;font:600 .76rem/1.2 "Albert Sans",sans-serif;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis}
+.ed-tag.on{opacity:1;transform:none}
+.ed-imgchip{position:fixed;z-index:9991;display:none;padding:9px 14px;border:0;border-radius:8px;background:#fff;color:#8B1A1E;font:700 .85rem/1 "Albert Sans",sans-serif;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);cursor:pointer}
+.ed-imgchip.on{display:block}
+.ed-imgchip:hover{background:#8B1A1E;color:#fff}
+
+/* Barre d'édition */
+.ed-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:9995;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:0 18px 50px -12px rgba(43,35,33,.45),0 0 0 1px rgba(110,23,25,.1);font:500 .9rem/1.2 "Albert Sans",sans-serif;color:#2B2321}
+.ed-bar-l,.ed-bar-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ed-badge{padding:8px 12px;border-radius:8px;background:#8B1A1E;color:#fff;font-weight:700;white-space:nowrap}
+.ed-pages{min-height:38px;padding:6px 30px 6px 12px;border:1px solid rgba(110,23,25,.2);border-radius:8px;background:#FBF4EA;font:inherit;color:#1F2D4F;max-width:240px}
+.ed-count{color:#6E615A}
+.ed-count.has{color:#8B1A1E;font-weight:700}
+.ed-count.has::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#D57A2C;vertical-align:1px;animation:edPulse 1.6s ease-in-out infinite}
+@keyframes edPulse{50%{opacity:.35}}
+.ed-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 16px;border:1.5px solid rgba(31,45,79,.25);border-radius:8px;background:#fff;color:#1F2D4F;font:600 .9rem/1 "Albert Sans",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.ed-btn:hover{border-color:#1F2D4F}
+.ed-btn:disabled{opacity:.45;cursor:not-allowed}
+.ed-primary{background:#8B1A1E;border-color:#8B1A1E;color:#fff}
+.ed-primary:hover{background:#5A1316;border-color:#5A1316}
+.ed-danger{background:#B3261E;border-color:#B3261E;color:#fff}
+.ed-ghost{border-color:transparent;background:transparent}
+.ed-ghost:hover{background:#FBF4EA;border-color:transparent}
+
+/* Mini-barre de texte */
+.ed-tbar{position:fixed;z-index:9996;display:flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 16px);padding:6px;border-radius:10px;background:#1F2D4F;color:#fff;box-shadow:0 14px 34px -10px rgba(0,0,0,.5);font:500 .82rem/1 "Albert Sans",sans-serif}
+.ed-tlabel{padding:0 8px;opacity:.75;white-space:nowrap}
+.ed-tool{min-height:32px;padding:6px 11px;border:0;border-radius:6px;background:rgba(255,255,255,.12);color:#fff;font:600 .82rem/1 "Albert Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.ed-tool:hover{background:rgba(255,255,255,.25)}
+.ed-b{font-weight:900;min-width:32px}
+.ed-m{font:400 1rem/1 "Mystery Quest","Albert Sans",cursive}
+.ed-save{background:#D57A2C}
+.ed-save:hover{background:#B9611B}
+.ed-ok{background:#2E7D4F}
+.ed-counter{padding:0 6px;opacity:.7;font-variant-numeric:tabular-nums}
+.ed-counter.over{color:#FFB4A8;opacity:1}
+
+/* Fenêtres */
+.ed-ov{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;padding:16px;background:rgba(43,35,33,.45);backdrop-filter:blur(3px);animation:edFade .18s ease}
+@keyframes edFade{from{opacity:0}}
+.ed-modal{width:min(520px,100%);max-height:calc(100vh - 32px);display:grid;grid-template-rows:auto 1fr auto;border-radius:16px;background:#FFFBF6;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);font:400 .95rem/1.5 "Albert Sans",sans-serif;color:#2B2321;animation:edUp .22s cubic-bezier(.2,.7,.2,1)}
+.ed-wide{width:min(760px,100%)}
+@keyframes edUp{from{transform:translateY(14px);opacity:0}}
+.ed-mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 10px}
+.ed-mhead h2{margin:0;font:700 1.2rem/1.2 "Albert Sans",sans-serif;color:#1F2D4F}
+.ed-x{width:36px;height:36px;border:0;border-radius:50%;background:transparent;font:300 1.8rem/1 sans-serif;color:#6E615A;cursor:pointer}
+.ed-x:hover{background:#F4E6D4}
+.ed-mbody{overflow:auto;padding:4px 20px 16px}
+.ed-mfoot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:14px 20px 18px;border-top:1px solid rgba(110,23,25,.1)}
+.ed-text{margin:0}
+.ed-help-t{margin:0 0 12px;color:#6E615A;font-size:.88rem}
+.ed-status{margin:8px 0 0;color:#8B1A1E;font-weight:600}
+.ed-prev{margin-bottom:12px;border-radius:10px;overflow:hidden;background:#F4E6D4;aspect-ratio:16/10}
+.ed-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.ed-pick{position:relative;overflow:hidden}
+.ed-pick.busy{opacity:.6;pointer-events:none}
+.ed-file{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+
+/* Listes */
+.ed-rows{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;counter-reset:r}
+.ed-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;padding:12px;border-radius:10px;background:#fff;border:1px solid rgba(110,23,25,.12);counter-increment:r}
+.ed-fields{display:grid;gap:8px}
+.ed-field{display:grid;gap:4px}
+.ed-field span{font:600 .76rem/1 "Albert Sans",sans-serif;color:#6E615A}
+.ed-field span::after{content:" " counter(r)}
+.ed-field input,.ed-field textarea{width:100%;padding:9px 11px;border:1px solid rgba(110,23,25,.2);border-radius:8px;background:#FFFBF6;font:inherit;color:inherit;resize:vertical}
+.ed-field input:focus,.ed-field textarea:focus{outline:none;border-color:#D57A2C;box-shadow:0 0 0 3px rgba(213,122,44,.18)}
+.ed-rtools{display:grid;gap:4px}
+.ed-rtools .ed-tool{background:#F4E6D4;color:#1F2D4F}
+.ed-rtools .ed-tool:hover{background:#EAD6BC}
+.ed-rtools .ed-del{background:transparent;color:#B3261E;font-weight:500}
+.ed-add{width:100%;min-height:44px;border:1.5px dashed rgba(110,23,25,.3);border-radius:10px;background:transparent;color:#8B1A1E;font:600 .92rem/1 "Albert Sans",sans-serif;cursor:pointer}
+.ed-add:hover{background:#F4E6D4}
+
+/* Historique */
+.ed-hlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ed-hitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;background:#fff;border:1px solid rgba(110,23,25,.12)}
+.ed-hitem div{display:grid;gap:2px}
+.ed-hitem span{color:#6E615A;font-size:.85rem}
+.ed-hitem .ed-tool{background:#F4E6D4;color:#1F2D4F}
+
+/* Messages */
+.ed-toasts{position:fixed;left:50%;bottom:92px;z-index:9999;display:grid;gap:8px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px)}
+.ed-toast{padding:11px 16px;border-radius:10px;background:#1F2D4F;color:#fff;font:600 .9rem/1.3 "Albert Sans",sans-serif;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);animation:edUp .25s ease;transition:opacity .4s,transform .4s}
+.ed-toast-err{background:#B3261E}
+.ed-toast.out{opacity:0;transform:translateY(8px)}
+
+/* Aide */
+.ed-help{position:fixed;right:16px;bottom:92px;z-index:9994;width:min(340px,calc(100vw - 32px));padding:18px 18px 16px;border-radius:14px;background:#fff;box-shadow:0 24px 60px -16px rgba(43,35,33,.5);font:400 .92rem/1.5 "Albert Sans",sans-serif;color:#2B2321;animation:edUp .3s ease}
+.ed-help b{display:block;margin-bottom:6px;font:400 1.25rem/1.2 "Mystery Quest","Albert Sans",cursive;color:#8B1A1E}
+.ed-help ul{margin:0 0 12px;padding-left:18px;display:grid;gap:4px}
+
+@media (max-width:760px){
+  .is-editing body{padding-bottom:128px}
+  .ed-bar{left:8px;right:8px;bottom:8px;flex-wrap:wrap;gap:8px;padding:8px}
+  .ed-badge{display:none}
+  .ed-bar-l{flex:1}
+  .ed-pages{max-width:none;width:100%}
+  .ed-bar-m{order:3;width:100%;text-align:center;font-size:.82rem}
+  .ed-bar-r{flex-wrap:nowrap}
+  .ed-bar-r .ed-btn{padding:8px 10px;font-size:.84rem}
+  .ed-toasts{bottom:140px}
+  .ed-help{bottom:140px;right:8px}
+  .ed-tbar{left:8px!important;right:8px;top:8px!important}
+  .ed-tlabel{display:none}
+  .ed-modal{max-height:calc(100vh - 16px)}
+  .ed-row{grid-template-columns:1fr}
+  .ed-rtools{grid-template-columns:auto auto 1fr}
+}
