@@ -1,7 +1,7 @@
 @font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/albert-sans-latin-wght-normal.woff2) format("woff2-variations")}
 @font-face{font-family:"Mystery Quest";font-weight:400;font-display:swap;src:url(/assets/fonts/mystery-quest-latin-400-normal.woff2) format("woff2")}
 
-:root{--ivoire:#F4EFE7;--papier:#FAF7F2;--sable:#E9E1D3;--encre:#1E1C1A;--encre-2:#5D564E;--vert:#2A2826;--or:#B0643C;--or-fonce:#8A4A2A;--bordeaux:#A32F2F;--ligne:rgba(176,100,60,.32);--ligne-douce:rgba(42,40,38,.12)}
+:root{--ivoire:#FBF4EA;--papier:#FFFBF6;--sable:#F4E6D4;--encre:#2B2321;--encre-2:#6E615A;--vert:#8B1A1E;--or:#D57A2C;--or-fonce:#8B1A1E;--bordeaux:#B3261E;--ligne:rgba(110,23,25,.2);--ligne-douce:rgba(110,23,25,.1)}
 *,*::before,*::after{box-sizing:border-box}
 body.adm{margin:0;background:var(--ivoire);color:var(--encre);font:400 1rem/1.55 "Albert Sans",system-ui,sans-serif}
 .adm a{color:inherit}
@@ -89,7 +89,6 @@ body.adm{margin:0;background:var(--ivoire);color:var(--encre);font:400 1rem/1.55
 .media-card{border:1px solid var(--ligne-douce);background:var(--papier);padding:14px;display:grid;gap:10px;align-content:start}
 .media-card p{margin:0;font-size:.9rem}
 .media-card form{display:grid;gap:8px}
-.media-card input[type=file]{min-height:0;padding:6px;font-size:.8rem}
 .media-prev{aspect-ratio:4/3;background:var(--sable);display:grid;place-items:center;overflow:hidden}
 .media-prev img{width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){.adm-split{grid-template-columns:1fr}.adm-side{position:static;max-height:none;border:0;padding:0}.langs.two{grid-template-columns:1fr}}
@@ -119,3 +118,24 @@ body.adm{margin:0;background:var(--ivoire);color:var(--encre);font:400 1rem/1.55
 .hrow input[type=time]{width:auto!important;height:auto!important;min-height:36px;padding:6px 8px;border:1px solid rgba(110,23,25,.25);border-radius:6px;font:inherit}
 .card.card-hero,.card.card-hero b,.card.card-hero span{color:#fff}
 .card.card-hero .ch-ico{color:#fff}
+
+/* Harmonisation avec le site : coins doux, bordeaux */
+.btn{border-radius:8px;font-weight:600}
+.btn:hover{background:#5A1316;border-color:#5A1316}
+.adm input,.adm select,.adm textarea{border-radius:8px;border-color:rgba(110,23,25,.2)}
+.card,.media-card,.adm-card,.notice{border-radius:12px}
+.soon{letter-spacing:0;text-transform:none;font-size:.88rem;font-weight:600}
+.media-card{padding:12px;gap:10px;box-shadow:0 10px 24px -18px rgba(90,19,22,.4)}
+.media-prev{border-radius:8px;position:relative}
+.media-prev .rtag{position:absolute;left:8px;bottom:8px;background:rgba(255,251,246,.92);border-radius:6px}
+/* Sélecteur de photo */
+.media-acts{display:grid;gap:6px}
+.media-card form.pick-form{display:block}
+.pick{position:relative;display:flex!important;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 14px;border:1.5px dashed rgba(110,23,25,.35);border-radius:10px;background:#fff;color:#8B1A1E!important;font:600 .92rem/1.2 "Albert Sans",sans-serif!important;cursor:pointer;transition:background-color .15s,border-color .15s}
+.pick:hover,.pick:focus-within{background:#FBF4EA;border-color:#8B1A1E;border-style:solid}
+.pick input[type=file]{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;padding:0;border:0}
+.pick-ico{font-size:1.1rem}
+.is-busy .pick{opacity:.6;pointer-events:none}
+.lnk-del{justify-self:center;border:0;background:none;padding:4px;color:#6E615A;font:500 .84rem/1.2 "Albert Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lnk-del:hover{color:#B3261E}
+.rtag{text-transform:none!important;letter-spacing:0!important;font-size:.78rem!important;border-radius:6px}

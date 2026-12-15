@@ -14,14 +14,20 @@
         <?php else: ?><span class="muted">Aucun fichier</span><?php endif ?>
       </div>
       <p><strong><?= e($label) ?></strong></p>
-      <form method="post" enctype="multipart/form-data">
-        <?= csrf_field() ?><input type="hidden" name="slot" value="<?= e($slot) ?>">
-        <input type="file" name="file" required accept="<?= $kind === 'pdf' ? 'application/pdf,.pdf' : 'image/jpeg,image/png,image/webp' ?>">
-        <button class="btn" type="submit"><?= $f ? 'Remplacer' : 'Envoyer' ?></button>
-      </form>
-      <?php if ($f): ?>
-      <form method="post"><?= csrf_field() ?><input type="hidden" name="slot" value="<?= e($slot) ?>"><button class="btn del" name="do" value="delete" type="submit" data-confirm="Retirer ce fichier ?">Retirer</button></form>
-      <?php endif ?>
+      <div class="media-acts">
+        <form method="post" enctype="multipart/form-data" class="pick-form" data-autosend>
+          <?= csrf_field() ?><input type="hidden" name="slot" value="<?= e($slot) ?>">
+          <label class="pick">
+            <input type="file" name="file" required accept="<?= $kind === 'pdf' ? 'application/pdf,.pdf' : 'image/jpeg,image/png,image/webp' ?>">
+            <span class="pick-ico" aria-hidden="true"><?= $kind === 'pdf' ? '📄' : '📷' ?></span>
+            <span class="pick-txt" data-pick-txt><?= $kind === 'pdf' ? ($f ? 'Remplacer le PDF' : 'Choisir un PDF') : ($f ? 'Remplacer la photo' : 'Choisir une photo') ?></span>
+          </label>
+          <noscript><button class="btn" type="submit">Envoyer</button></noscript>
+        </form>
+        <?php if ($f): ?>
+        <form method="post"><?= csrf_field() ?><input type="hidden" name="slot" value="<?= e($slot) ?>"><button class="lnk-del" name="do" value="delete" type="submit" data-confirm="Remettre la photo d’origine ?">Photo d’origine</button></form>
+        <?php endif ?>
+      </div>
     </div>
     <?php endforeach ?>
   </div>

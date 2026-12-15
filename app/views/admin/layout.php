@@ -33,6 +33,7 @@
 <script nonce="<?= CSP_NONCE ?>">
 document.addEventListener('submit',function(e){var m=e.target.getAttribute('data-confirm-form');if(m&&!confirm(m))e.preventDefault()});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-confirm]');if(b&&!confirm(b.getAttribute('data-confirm')))e.preventDefault()});
+document.addEventListener('change',function(e){var i=e.target;if(i.type!=='file')return;var f=i.closest('[data-autosend]');if(!f||!i.files||!i.files[0])return;var t=f.querySelector('[data-pick-txt]');if(t)t.textContent='Envoi de « '+i.files[0].name.slice(0,28)+' »…';f.classList.add('is-busy');f.submit()});
 </script>
 </body>
 </html>
