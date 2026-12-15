@@ -28,7 +28,8 @@ $svcs    = services();
 <meta property="og:url" content="<?= e($canon) ?>">
 <meta name="theme-color" content="#1F2024">
 <link rel="icon" type="image/svg+xml" href="<?= e(asset('assets/img/favicon.svg')) ?>">
-<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/mystery-quest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
 <?php if (!empty($page['jsonld'])): ?><?= $page['jsonld'] ?>
 <?php endif ?>
@@ -40,7 +41,7 @@ $svcs    = services();
   <div class="shell nav-in">
     <a class="brand" href="<?= e(url('home')) ?>" aria-label="<?= e(site('name')) ?> – accueil">
       <img class="brand-mark" src="<?= e(asset('assets/img/logo-diamant.svg')) ?>" alt="" width="36" height="46">
-      <span class="brand-txt"><span class="brand-name">Sol <b>&amp;</b> ArtDéco</span><small>Revêtements de sol · Carrelage · Maçonnerie</small></span>
+      <span class="brand-txt"><span class="brand-name">Sol <b>&amp;</b> ArtDéco</span><small>Revêtements · Moquette de pierre · Maçonnerie</small></span>
     </a>
 
     <nav class="nav-links" id="menu" aria-label="Navigation principale">

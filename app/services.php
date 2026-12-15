@@ -9,37 +9,30 @@ declare(strict_types=1);
 function services(): array
 {
     return [
+        'carrelage' => [
+            'name'   => 'Revêtements de sols et de murs',
+            'menu'   => 'Carrelage, faïence, ragréage et chape',
+            'kicker' => 'Intérieur & extérieur',
+            'icon'   => 'carrelage',
+            'hero'   => 'carrelage-hero',
+        ],
         'moquette' => [
-            'name'   => 'Revêtement de sol',
+            'name'   => 'Moquette de pierre & résine',
             'menu'   => 'Allées, terrasses, escaliers, plages de piscine',
             'kicker' => 'Notre spécialité',
             'icon'   => 'pierre',
             'hero'   => 'moquette-hero',
         ],
-        'carrelage' => [
-            'name'   => 'Carrelage',
-            'menu'   => 'Pose intérieure et extérieure, tous formats',
-            'kicker' => 'Intérieur & extérieur',
-            'icon'   => 'carrelage',
-            'hero'   => 'carrelage-hero',
-        ],
-        'ragreage' => [
-            'name'   => 'Ragréage & chape',
-            'menu'   => 'Un support plan avant tout revêtement',
-            'kicker' => 'Préparation des sols',
-            'icon'   => 'ragreage',
-            'hero'   => 'ragreage-hero',
-        ],
         'dalle' => [
-            'name'   => 'Dalle béton',
-            'menu'   => 'Terrasses, cours, accès garage',
+            'name'   => 'Aménagements extérieurs',
+            'menu'   => 'Dalles béton, terrasses, cours, accès garage',
             'kicker' => 'Terrassement & béton',
             'icon'   => 'dalle',
             'hero'   => 'dalle-hero',
         ],
         'maconnerie' => [
-            'name'   => 'Maçonnerie & clôtures',
-            'menu'   => 'Murs, murets, enduits, panneaux de clôture',
+            'name'   => 'Divers travaux de maçonnerie',
+            'menu'   => 'Murs, murets, enduits, clôtures',
             'kicker' => 'Murs & extérieurs',
             'icon'   => 'mur',
             'hero'   => 'maconnerie-hero',
@@ -77,7 +70,7 @@ function teinte_families(): array
 }
 
 /**
- * Nuancier de revêtement de sol (photos fournies par le client, fichiers dans www/assets/teintes/).
+ * Nuancier de moquette de pierre (photos fournies par le client, fichiers dans www/assets/teintes/).
  * 'avg' = couleur moyenne de l'échantillon, utilisée pour les petites pastilles et le chargement.
  */
 function teintes(): array
@@ -119,7 +112,7 @@ function realisations(): array
     return [
         'renovation-sejour' => [
             'title'    => 'Rénovation d’un séjour, du sol brut au carrelage',
-            'services' => ['ragreage', 'carrelage'],
+            'services' => ['carrelage'],
             'place'    => '',
             'text'     => 'Dépose de l’ancien revêtement, ragréage de toute la surface, puis pose d’un carrelage grand format effet bois dans la cuisine, la salle à manger et le salon.',
             'steps'    => [
@@ -142,20 +135,20 @@ function realisations(): array
                 ['real-exterieur-5', 'Mur fini', 'Mur enduit, couronné de panneaux de clôture occultants.'],
             ],
         ],
-        'escalier-exterieur' => [
-            'title'    => 'Escalier extérieur en revêtement de sol',
+        'escalier-moquette' => [
+            'title'    => 'Escalier extérieur en moquette de pierre',
             'services' => ['moquette'],
             'place'    => '',
-            'text'     => 'Habillage complet d’un escalier extérieur en revêtement de sol, nez de marche aluminium sur chaque marche.',
+            'text'     => 'Habillage complet d’un escalier extérieur en moquette de pierre, nez de marche aluminium sur chaque marche.',
             'steps'    => [
                 ['real-escalier', 'Résultat', 'Un escalier antidérapant aux teintes chaudes, en continuité avec la façade.'],
             ],
         ],
         'terrasse-vague' => [
-            'title'    => 'Terrasse en revêtement de sol avec incrustation',
+            'title'    => 'Terrasse en moquette de pierre avec incrustation',
             'services' => ['moquette'],
             'place'    => '',
-            'text'     => 'Terrasse en revêtement de sol claire, bordure foncée et incrustations en forme de vague.',
+            'text'     => 'Terrasse en moquette de pierre claire, bordure foncée et incrustations en forme de vague.',
             'steps'    => [
                 ['real-terrasse', 'Résultat', 'Deux teintes associées pour dessiner un motif sur mesure.'],
             ],

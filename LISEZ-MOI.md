@@ -26,11 +26,10 @@ En local, les e-mails ne partent pas : ils sont écrits dans `storage/logs/mail.
 | Page | Adresse |
 |---|---|
 | Accueil | `/` |
-| Revêtement de sol (avec le showroom) | `/revetement-de-sol/` (`#showroom`) |
-| Carrelage | `/carrelage/` |
-| Ragréage & chape | `/ragreage-chape/` |
-| Dalle béton | `/dalle-beton/` |
-| Maçonnerie & clôtures | `/maconnerie-clotures/` |
+| Revêtements de sols et de murs | `/revetements-sols-murs/` |
+| Moquette de pierre & résine (avec le showroom) | `/moquette-de-pierre-resine/` (`#showroom`) |
+| Aménagements extérieurs | `/amenagements-exterieurs/` |
+| Divers travaux de maçonnerie | `/travaux-de-maconnerie/` |
 | Nos réalisations | `/nos-realisations/` (filtre : `?service=carrelage`…) |
 | Contact / devis | `/contact/` |
 | Mentions légales / Confidentialité | `/mentions-legales/`, `/confidentialite/` |
@@ -44,7 +43,7 @@ Le menu « Nos services » est un menu déroulant généré à partir de `servic
 4. `app/media.php` → ses emplacements photo `xxx-hero` et `xxx-intro`.
 5. `app/seo.php` → titre et description Google.
 
-## Showroom revêtement de sol
+## Showroom moquette de pierre
 - Nuancier : 18 teintes, photos du client recadrées dans `www/assets/teintes/` (`nom.webp` = grand format, `nom-t.webp` = vignette). Liste, noms et familles : `teintes()` dans `app/services.php`.
 - Le sol est **généré grain par grain** dans le navigateur : chaque grain prend une couleur tirée de la photo de l'échantillon, sa taille suit la perspective de la scène, et la zone (fond, bordure, motif) est calculée dans le plan réel du sol, en mètres. Aucune texture répétée.
 - Scènes : allée de garage, entrée, plage de piscine (photos de `www/assets/photos/`, la zone de sol est repérée par ses coordonnées en pixels), escalier et vue de dessus (dessinés). Pour changer une photo de scène, il faut aussi reprendre ses coordonnées dans l'objet `scenes` de `www/js/site.js`.
@@ -63,13 +62,14 @@ Trois images fournies par le client (allée de garage, plage de piscine, avant/a
 - Titres Google : `app/seo.php` — Couleurs et typographies : début de `www/css/style.css` (bloc `:root`).
 
 ## Identité visuelle
-- Inspirée du logo du client (diamant noir et gris sur fond de revêtement de sol orange) : anthracite, gris pierre, orange terre cuite, coins coupés en facettes, losanges.
+- Inspirée du logo du client (diamant noir et gris sur fond de moquette de pierre orange) : anthracite, gris pierre, orange terre cuite, coins coupés en facettes, losanges.
 - Logo redessiné en SVG : `www/assets/img/logo-diamant.svg` (plat, en-tête et pied de page), `logo-diamant-texture.svg` (rempli avec les vraies textures, bannière d'accueil), `favicon.svg`. Logo d'origine : `logo-client.png`.
 - Textures de fond tirées des échantillons : `tex-noir.webp`, `tex-orange.webp`, `tex-gris.webp`.
-- Police unique : Archivo (variable, largeur et graisse), hébergée dans `www/assets/fonts` (licence OFL).
+- Polices choisies par la cliente : **Mystery Quest** pour le nom « Sol & ArtDéco », **Albert Sans** (variable) pour tout le reste. Hébergées dans `www/assets/fonts` (licence OFL).
+- Les anciennes adresses des services (`/carrelage/`, `/dalle-beton/`…) redirigent en 301 vers les nouvelles (`app/redirects.php`).
 
 ## Contenus « à valider »
-Les textes proposés (caractéristiques techniques de le revêtement de sol, déroulés de chantier…) sont entourés de pointillés rouges sur la version de test et **masqués en production** tant qu'ils ne sont pas cochés « Contenu vérifié » dans l'administration (Textes → À valider). Liste des informations à demander : `A-FOURNIR-PAR-LE-CLIENT.md`.
+Les textes proposés (caractéristiques techniques de la moquette de pierre, déroulés de chantier…) sont entourés de pointillés rouges sur la version de test et **masqués en production** tant qu'ils ne sont pas cochés « Contenu vérifié » dans l'administration (Textes → À valider). Liste des informations à demander : `A-FOURNIR-PAR-LE-CLIENT.md`.
 
 ## Formulaire de contact
 Nom, e-mail, téléphone, ville du chantier, type de travaux, message. Enregistré dans l'administration (Messages) et envoyé par e-mail. Protection : question anti-spam, champ piège, délai minimum, limite d'envois, case RGPD.

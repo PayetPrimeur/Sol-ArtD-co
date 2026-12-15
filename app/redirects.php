@@ -5,7 +5,13 @@ declare(strict_types=1);
 function legacy_redirects(): array
 {
     return [
-        '/moquette-de-pierre/' => '/revetement-de-sol/',
+        // Anciennes adresses des pages de services (versions de travail du site)
+        '/carrelage/'           => '/revetements-sols-murs/',
+        '/ragreage-chape/'      => '/revetements-sols-murs/',
+        '/moquette-de-pierre/'  => '/moquette-de-pierre-resine/',
+        '/revetement-de-sol/'   => '/moquette-de-pierre-resine/',
+        '/dalle-beton/'         => '/amenagements-exterieurs/',
+        '/maconnerie-clotures/' => '/travaux-de-maconnerie/',
     ];
 }
 

@@ -5,11 +5,10 @@ function routes(): array
 {
     return [
         'home'            => ['fr' => '/',                             'en' => '/en/'],
-        'moquette'        => ['fr' => '/revetement-de-sol/',           'en' => '/en/floor-coating/'],
-        'carrelage'       => ['fr' => '/carrelage/',                   'en' => '/en/tiling/'],
-        'ragreage'        => ['fr' => '/ragreage-chape/',              'en' => '/en/floor-levelling/'],
-        'dalle'           => ['fr' => '/dalle-beton/',                 'en' => '/en/concrete-slab/'],
-        'maconnerie'      => ['fr' => '/maconnerie-clotures/',         'en' => '/en/masonry/'],
+        'carrelage'       => ['fr' => '/revetements-sols-murs/',       'en' => '/en/floor-wall-coverings/'],
+        'moquette'        => ['fr' => '/moquette-de-pierre-resine/',   'en' => '/en/stone-carpet-resin/'],
+        'dalle'           => ['fr' => '/amenagements-exterieurs/',     'en' => '/en/outdoor-landscaping/'],
+        'maconnerie'      => ['fr' => '/travaux-de-maconnerie/',       'en' => '/en/masonry/'],
         'realisations'    => ['fr' => '/nos-realisations/',            'en' => '/en/our-work/'],
         'contact'         => ['fr' => '/contact/',                     'en' => '/en/contact/'],
         'mentions'        => ['fr' => '/mentions-legales/',            'en' => '/en/legal-notice/'],

@@ -6,32 +6,28 @@ function seo_pages(): array
 {
     return [
         'home' => [
-            'Sol & ArtDéco – Revêtement de sol, carrelage, dalle béton et maçonnerie',
-            'Sol & ArtDéco aménage vos sols intérieurs et extérieurs : revêtement de sol, carrelage, ragréage, dalle béton, murs et clôtures. Showroom de teintes en ligne et devis sur demande.',
-        ],
-        'moquette' => [
-            'Revêtement de sol – Allées, terrasses, escaliers | Sol & ArtDéco',
-            'Revêtement de sol pour allées, terrasses, escaliers et plages de piscine. Composez votre sol dans notre showroom en ligne parmi 18 teintes, avec bordures et incrustations.',
+            'Sol & ArtDéco – Revêtements de sols et de murs, moquette de pierre, aménagements extérieurs',
+            'Sol & ArtDéco, entrepreneur spécialisé dans les revêtements de sol : carrelage et faïence, moquette de pierre et résine, aménagements extérieurs et travaux de maçonnerie. Showroom de teintes en ligne et devis sur demande.',
         ],
         'carrelage' => [
-            'Pose de carrelage intérieur et extérieur | Sol & ArtDéco',
-            'Pose de carrelage tous formats : effet bois, grands formats, terrasses. Dépose de l’ancien revêtement, préparation du support et finitions soignées.',
+            'Revêtements de sols et de murs – Carrelage, faïence, ragréage | Sol & ArtDéco',
+            'Pose de carrelage au sol et au mur, faïence, ragréage et chape : dépose de l’ancien revêtement, préparation du support et finitions soignées, à l’intérieur comme à l’extérieur.',
         ],
-        'ragreage' => [
-            'Ragréage et chape – Préparation des sols | Sol & ArtDéco',
-            'Ragréage autolissant et chape pour obtenir un support plan et sain avant la pose de carrelage, parquet ou sol souple.',
+        'moquette' => [
+            'Moquette de pierre & résine – Allées, terrasses, escaliers | Sol & ArtDéco',
+            'Application de moquette de pierre et de résine pour allées, terrasses, escaliers et plages de piscine. Composez votre sol dans notre showroom en ligne parmi 18 teintes.',
         ],
         'dalle' => [
-            'Dalle béton – Terrasse, cour, accès garage | Sol & ArtDéco',
-            'Création de dalles béton armé pour terrasses, cours et accès garage : préparation, ferraillage, coulage et finition.',
+            'Aménagements extérieurs – Dalle béton, terrasse, accès garage | Sol & ArtDéco',
+            'Aménagements extérieurs : terrassement, dalles béton armé pour terrasses, cours, allées et accès garage, prêtes à recevoir votre revêtement.',
         ],
         'maconnerie' => [
-            'Maçonnerie, murs et clôtures | Sol & ArtDéco',
-            'Construction de murs et murets en blocs béton, enduits de façade et pose de panneaux de clôture.',
+            'Travaux de maçonnerie – Murs, murets, clôtures | Sol & ArtDéco',
+            'Divers travaux de maçonnerie : murs et murets en blocs béton, enduits, clôtures et petites reprises autour de la maison.',
         ],
         'realisations' => [
             'Nos réalisations – Chantiers en images | Sol & ArtDéco',
-            'Découvrez nos chantiers étape par étape : rénovation de sols, carrelage, dalle béton, murs de clôture et revêtement de sol.',
+            'Découvrez nos chantiers étape par étape : revêtements de sols et de murs, moquette de pierre, aménagements extérieurs et maçonnerie.',
         ],
         'contact' => [
             'Contact et demande de devis | Sol & ArtDéco',

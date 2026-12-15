@@ -40,7 +40,6 @@ switch ($page) {
         break;
 
     case 'carrelage':
-    case 'ragreage':
     case 'dalle':
     case 'maconnerie':
         render('service', ['key' => $page], seo_for($page) + $meta + ['jsonld' => service_jsonld($page)]);

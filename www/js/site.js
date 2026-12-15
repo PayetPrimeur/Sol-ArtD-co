@@ -53,7 +53,7 @@ $$("[data-mini]").forEach(function(m){
   })});
 });
 
-/* ---------- Showroom revêtement de sol ----------
+/* ---------- Showroom moquette de pierre ----------
    Le sol est « posé » grain par grain sur un canevas : chaque grain prend une couleur tirée de
    la photo de l'échantillon choisi, sa taille suit la perspective de la photo (homographie),
    et la zone (fond, bordure, motif) est calculée dans le plan réel du sol, en mètres. */
