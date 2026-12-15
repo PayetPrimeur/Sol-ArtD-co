@@ -28,7 +28,7 @@ $svcs    = services();
 <meta property="og:url" content="<?= e($canon) ?>">
 <meta property="og:image" content="<?= e($base . '/assets/img/og-image.jpg') ?>">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="theme-color" content="#1F2024">
+<meta name="theme-color" content="#8B1A1E">
 <link rel="icon" type="image/svg+xml" href="<?= e(asset('assets/img/favicon.svg')) ?>">
 <link rel="apple-touch-icon" href="<?= e(asset('assets/img/apple-touch-icon.png')) ?>">
 <link rel="preload" href="/assets/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
